@@ -113,8 +113,8 @@ thisパラメータは、アプリのContextを設定します。
         private GNNativeAdRequestListener nativeListener = new GNNativeAdRequestListener() {
             @Override
             public void onNativeAdsLoaded(GNNativeAd[] nativeAds) {
-                for(int i=0; i<nativeAds.length; i++) {
-                    queueAds.enqueue(nativeAds[i]);
+                for (final GNNativeAd ad : nativeAds) {
+                    queueAds.enqueue(ad);
                 }
             }
 
@@ -173,7 +173,7 @@ thisパラメータは、アプリのContextを設定します。
     optout_text | String | オプトアウト情報
     optout_image_url | String | オプトアウト画像URL
     optout_url | String | オプトアウトページURL
-    vast_xml | String | 動画用VastXML
+    vast_xml | String | 動画用VastXML(詳細は動画ネイティブ項目参照)
 
 - ListActivity の実装例：
 管理画面に下記ネイティブ広告の情報を設定した場合
@@ -285,4 +285,108 @@ String optout_url = nativeAd.optout_url;
 thisパラメータは、アプリのContextを設定します。
 
 ## 動画ネイティブ広告
+管理画面よりNative Ad設定情報で動画を許可するoptionを追加することで動画ネイティブ広告を取得することがでます。
+
+### クラスとイベントリスナー
+Android 動画ネイティブ広告では、従来のクラスに追加して下記動画プレイヤークラスを使用します。
+- GNSNativeVideoPlayerListener 動画ネイティブプレイヤーのロード結果を受け取るためのイベントリスナー
+- GNSNativeVideoPlayerView 動画ネイティブプレイヤーViewを提供するためのクラス
+
+### 動画ネイティブ用データ取得
+動画ネイティブ広告を表示する際にvast_xmlを取得して下さい。
+vast_xmlはGNNativeAdインスタンスからアクセス可能です。
+
+|  名前       |   型   |  内容               |
+|-----------------|-------|--------------------------|
+ vast_xml | String | 動画用VastXML
+
+### 動画ネイティブプレイヤーViewの取得
+
+1. `GNSNativeVideoPlayerView`とGNSNativeVideoPlayerListenerををインポートします。
+    ```java
+    import jp.co.geniee.sdk.ads.nativead.GNSNativeVideoPlayerListener;
+    import jp.co.geniee.sdk.ads.nativead.GNSNativeVideoPlayerView;
+    ```
+
+2. `GNSNativeVideoPlayerView` のインスタンスを初期化します。
+  - 初期化 API の使用例
+    ```
+    GNSNativeVideoPlayerView videoView = new GNSNativeVideoPlayerView(this);
+    ```
+thisパラメータは、アプリのContextを設定します。
+
+3. ライフサイクル連携とクリックで画面遷移させるためにActivity連携をします。
+
+    ```
+    videoView.setActivity(this);
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (videoView != null) {
+            videoView.resume();
+        }
+    }
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (videoView != null) {
+            videoView.pause();
+        }
+    }
+    ```
+
+
+4. `GNNativeAdRequestListener`イベントリスナーを実装します。
+動画ネイティブプレイヤーロードイベントは、イベントリスナーの実装クラス経由で通知されます。
+`GNSNativeVideoPlayerListener`のコールバック関数を実装し、
+動画ネイティブプレイヤーロードイベントの結果を受け取ります。
+    ```java
+    videoView.setListener(new GNSNativeVideoPlayerListener() {
+        // Sent when an video ad request succeeded.
+        @Override
+        public void onVideoReceiveSetting(GNSNativeVideoPlayerView videoView) {
+            Log.i(TAG, "onVideoReceiveSetting videoView.isReady()=" + videoView.isReady());
+            if (videoView.isReady()) {
+                videoView.show();
+                Log.i(TAG, "onVideoReceiveSetting videoView.show");
+            }
+        }
+        // Sent when an video ad request failed.
+        // (Network Connection Unavailable, Frequency capping, Out of ad stock)
+        @Override
+        public void onVideoFailWithError(GNSNativeVideoPlayerView videoView, GNSException e) {
+            Log.i(TAG, "Err:" + e.getCode() + " " + e.getMessage()));
+        }
+        // When playback of video ad is started
+        @Override
+        public void onVideoStartPlaying(GNSNativeVideoPlayerView videoView) {
+            Log.i(TAG, "Ad started playing.");
+        }
+        // When playback of video ad is completed
+        @Override
+        public void onVideoPlayComplete(GNSNativeVideoPlayerView videoView) {
+            Log.i(TAG, "Ad finished playing.");
+        }
+     });
+    ```
+複数ネイティブ広告の振り分け処理には、ロード完了の第一引数の`GNSNativeVideoPlayerView`情報で行います。
+
+5. 動画ネイティブプレイヤーViewをロードします。
+    ```java
+    videoView.loadXml(ad.vast_xml);
+    ```
+6. メインレイアウトに追加します。
+    ```java
+    LinearLayout videoPlayerLayout = findViewById(R.id.videoPlayerLayout);
+    videoPlayerLayout.addView(videoView, new RelativeLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    ```
+    ```xml
+    <LinearLayout
+        android:id="@+id/videoPlayerLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+    </LinearLayout>
+    ```
 
