@@ -119,13 +119,13 @@ thisパラメータは、アプリのContextを設定します。
             }
 
             @Override
-            public void onNativeAdsFailedToLoad() {
-                Log.w("NativeAdSampleActivity","onNativeAdsFailedToLoad");
+            public void onNativeAdsFailedToLoad(GNSException e) {
+                Log.w(TAG, "onNativeAdsFailedToLoad Err " + e.getCode() + ":" + e.getMessage());
             }
 
             @Override
             public boolean onShouldStartInternalBrowserWithClick(String landingURL) {
-                Log.i("NativeAdSampleActivity","onShouldStartInternalBrowserWithClick : " + landingURL);
+                Log.i(TAG, "onShouldStartInternalBrowserWithClick : " + landingURL);
                 return false;
             }
         };
