@@ -399,3 +399,16 @@ thisパラメータは、アプリのContextを設定します。
     </LinearLayout>
     ```
 
+### 動画ネイティブ時のネイティブ広告のインプレッション報告
+
+- 動画広告の場合には動画広告ロード直後に実装ください。
+
+    ```java
+    public void onVideoReceiveSetting(GNSNativeVideoPlayerView videoView) {
+        if (videoView.isReady()) {
+            videoView.show();
+        }
+        if (ad != null) {
+            ad.onTrackingImpression();
+        }
+    }
