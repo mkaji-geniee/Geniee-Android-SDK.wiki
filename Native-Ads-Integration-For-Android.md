@@ -7,11 +7,11 @@
 Geniee SDK をプロジェクトにインストールする必要があります。  
 [スタートガイド](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)
 
-## クラスとインタフェース
+## クラスとイベントリスナー
 Android ネイティブ広告配信には、下記クラスを使用します。
 - GNNativeAdRequest 非同期でネイティブ広告を取得するためのクラス
 - GNNativeAd ネイティブ広告の情報を提供するためのクラス
-- GNNativeAdRequestListener ネイティブ広告のロード結果を受け取るためのインタフェース
+- GNNativeAdRequestListener ネイティブ広告のロード結果を受け取るためのイベントリスナー
 
 ## SDK初期化
 アプリのグローバルでSDK初期化します。
@@ -44,18 +44,13 @@ Android ネイティブ広告配信には、下記クラスを使用します。
     import jp.co.geniee.gnadsdk.common.GNAdLogger;
     ```
 
-2. `GNNativeAdRequestListener`インタフェースを実装します。
-    ```java
-    public class NativeAdSampleActivity extends ListActivity implements GNNativeAdRequestListener {
-    }
-    ```
 
-3. `GNNativeAdRequest`の変数を宣言します。
+2. `GNNativeAdRequest`の変数を宣言します。
     ```java
     GNNativeAdRequest nativeAdRequest;
     ```
 
-4. `GNNativeAdRequest` のインスタンスを初期化します。
+3. `GNNativeAdRequest` のインスタンスを初期化します。
   - 初期化 API  
     ```
     public GNNativeAdRequest(Context context, String zoneids)
@@ -72,14 +67,29 @@ Android ネイティブ広告配信には、下記クラスを使用します。
 thisパラメータは、アプリのContextを設定します。  
 `YOUR_SSP_APP_ID` は、Geniee内での枠の管理IDを設定します。
 
-5. `GNNativeAdRequestListener`インタフェースの実装クラスを設定します。  
-ネイティブ広告ロードイベントのは、インタフェースの実装クラス経由で通知されます。  
-`GNNativeAdRequestListener`インタフェースの実装した変数を設定します。
+4. `GNNativeAdRequestListener`イベントリスナーを実装します。
+ネイティブ広告ロードイベントは、イベントリスナーの実装クラス経由で通知されます。
+`GNNativeAdRequestListener`のコールバック関数を実装し、
+ネイティブ広告のロードイベントの結果を受け取ります。
     ```java
-    nativeAdRequest.setAdListener(this);
+    nativeAdRequest.setAdListener(new GNNativeAdRequestListener() {
+        @Override
+        public void onNativeAdsLoaded(GNNativeAd[] nativeAds) {
+        }
+        @Override
+        public void onNativeAdsFailedToLoad(GNSException e) {
+        }
+        @Override
+        public boolean onShouldStartInternalBrowserWithClick(String landingURL) {
+            return false;
+        });
     ```
+受信したネイティブ広告`GNNativeAd`は、配列の`nativeAds`引数で渡されます。  
+複数ネイティブ広告の振り分け処理には、`GNNativeAd`の`zoneID`情報で行います。  
+配列`nativeAds`の要素数：
+    - 1個　`GNNativeAdRequest` 初期化時、APP_IDを１つ指定した場合
 
-6. ネイティブ広告をロードします。
+5. ネイティブ広告をロードします。
  - 単一広告取得する場合は下記メソッドで広告をロードして下さい
     ```java
     nativeAdRequest.loadAds(this);
@@ -90,19 +100,6 @@ thisパラメータは、アプリのContextを設定します。
    ```
 thisパラメータは、アプリのContextを設定します。
 
-7. `GNNativeAdRequestListener`インタフェースの実装  
-`GNNativeAdRequestListener`のコールバック関数を実装し、  
-ネイティブ広告のロードイベントの結果を受け取ります。
-    ```java
-    public abstract void onNativeAdsLoaded(GNNativeAd[] nativeAds);
-    public abstract void onNativeAdsFailedToLoad();
-    public abstract boolean onShouldStartInternalBrowserWithClick(String landingURL);
-    ```
-受信したネイティブ広告`GNNativeAd`は、配列の`nativeAds`引数で渡されます。  
-複数ネイティブ広告の振り分け処理には、`GNNativeAd`の`zoneID`情報で行います。  
-配列`nativeAds`の要素数：
-    - 1個　`GNNativeAdRequest` 初期化時、APP_IDを１つ指定した場合
-
 - ListActivity の実装例：
     ```java
     import jp.co.geniee.sdk.ads.nativead.GNNativeAd;
@@ -110,40 +107,41 @@ thisパラメータは、アプリのContextを設定します。
     import jp.co.geniee.sdk.ads.nativead.GNNativeAdRequestListener;
     import jp.co.geniee.gnadsdk.common.GNAdLogger;
 
-    public class NativeAdSampleActivity extends ListActivity implements GNNativeAdRequestListener {
-    GNNativeAdRequest nativeAdRequest;
+    public class NativeAdSampleActivity extends ListActivity {
+        private GNNativeAdRequest nativeAdRequest;
 
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
-        nativeAdRequest = new GNNativeAdRequest(this, "YOUR_SSP_APP_ID");
-        nativeAdRequest.setAdListener(this);
-        //nativeAdRequest.setGeoLocationEnable(true);
-        if (zoneId.split(",").length > 1) {
-            nativeAdRequest.multiLoadAds(this);
-        } else {
-            nativeAdRequest.loadAds(this);
+        private GNNativeAdRequestListener nativeListener = new GNNativeAdRequestListener() {
+            @Override
+            public void onNativeAdsLoaded(GNNativeAd[] nativeAds) {
+                for(int i=0; i<nativeAds.length; i++) {
+                    queueAds.enqueue(nativeAds[i]);
+                }
+            }
+
+            @Override
+            public void onNativeAdsFailedToLoad() {
+                Log.w("NativeAdSampleActivity","onNativeAdsFailedToLoad");
+            }
+
+            @Override
+            public boolean onShouldStartInternalBrowserWithClick(String landingURL) {
+                Log.i("NativeAdSampleActivity","onShouldStartInternalBrowserWithClick : " + landingURL);
+                return false;
+            }
+        };
+        @Override
+        public void onCreate(Bundle savedInstanceState) {
+            nativeAdRequest = new GNNativeAdRequest(this, "YOUR_SSP_APP_ID");
+            nativeAdRequest.setAdListener(nativeListener);
+            //nativeAdRequest.setGeoLocationEnable(true);
+            if (zoneId.split(",").length > 1) {
+                nativeAdRequest.multiLoadAds(this);
+            } else {
+                nativeAdRequest.loadAds(this);
+            }
         }
-    }
-
-    @Override
-    public void onNativeAdsLoaded(GNNativeAd[] nativeAds) {
-        for(int i=0; i<nativeAds.length; i++) {
-            queueAds.enqueue(nativeAds[i]);
-        }
-    }
-
-    @Override
-    public void onNativeAdsFailedToLoad() {
-        Log.w("NativeAdSampleActivity","onNativeAdsFailedToLoad");
-    }
-
-    @Override
-    public boolean onShouldStartInternalBrowserWithClick(String landingURL) {
-        Log.i("NativeAdSampleActivity","onShouldStartInternalBrowserWithClick : " + landingURL);
-        return false;
     }
     ```
-
 
 ## ネイティブ広告のレンダリング
 
