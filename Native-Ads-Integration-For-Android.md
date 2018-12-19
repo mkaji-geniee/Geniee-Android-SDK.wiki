@@ -118,7 +118,11 @@ thisパラメータは、アプリのContextを設定します。
         nativeAdRequest = new GNNativeAdRequest(this, "YOUR_SSP_APP_ID");
         nativeAdRequest.setAdListener(this);
         //nativeAdRequest.setGeoLocationEnable(true);
-        nativeAdRequest.loadAds(this);
+        if (zoneId.split(",").length > 1) {
+            nativeAdRequest.multiLoadAds(this);
+        } else {
+            nativeAdRequest.loadAds(this);
+        }
     }
 
     @Override
@@ -168,6 +172,10 @@ thisパラメータは、アプリのContextを設定します。
     app_rating | double | アプリの評価
     app_storeURL | String | アプリのストアのURL
     app_targetAge | String | アプリの対象年齢
+    optout_text | String | オプトアウト情報
+    optout_image_url | String | オプトアウト画像URL
+    optout_url | String | オプトアウトページURL
+    vast_xml | String | 動画用VastXML
 
 - ListActivity の実装例：
 管理画面に下記ネイティブ広告の情報を設定した場合
@@ -277,3 +285,6 @@ String optout_url = nativeAd.optout_url;
    nativeAdRequest.multiLoadAds(this);
    ```
 thisパラメータは、アプリのContextを設定します。
+
+## 動画ネイティブ広告
+
