@@ -342,6 +342,15 @@ thisパラメータは、アプリのContextを設定します。
             videoView.pause();
         }
     }
+
+    @Override
+    protected void onDestroy() {
+        // 他画面でvideoViewを使わない場合は以下記述ください
+        if (videoView != null) {
+            videoView.remove();
+        }
+        super.onDestroy();
+    }
     ```
 
 
