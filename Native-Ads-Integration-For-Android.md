@@ -483,14 +483,3 @@ thisパラメータは、アプリのContextを設定します。
 - 動画表示についてはメモリ負荷を理由に1画面に1つをメモリ推奨しております。
 - 不要となった動画インスタンスは開放を推奨しております。
 
-###ハードウェアアクセラレーションの設定について
-動画を正常に表示する場合、ハードウェアアクセラレーションを設定しなければなりません。
-
-    ```java
-    <application android:hardwareAccelerated="true">
-    </application>
-
-    or
-
-    <activity android:hardwareAccelerated="true"/>
-    ```
