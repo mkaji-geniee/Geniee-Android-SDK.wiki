@@ -391,7 +391,7 @@ thisパラメータは、アプリのContextを設定します。
         // (Network Connection Unavailable, Frequency capping, Out of ad stock)
         @Override
         public void onVideoFailWithError(GNSNativeVideoPlayerView videoView, GNSException e) {
-            Log.i(TAG, "Err:" + e.getCode() + " " + e.getMessage()));
+            Log.w(TAG, "Err:" + e.getCode() + " " + e.getMessage()));
         }
         // When playback of video ad is started
         @Override
