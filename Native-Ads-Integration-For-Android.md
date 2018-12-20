@@ -319,7 +319,7 @@ Android 動画ネイティブ広告では、従来のクラスに追加して下
 
 ### 動画ネイティブプレイヤーViewの取得
 
-1. `GNSNativeVideoPlayerView`とGNSNativeVideoPlayerListenerををインポートします。
+1. `GNSNativeVideoPlayerView`とGNSNativeVideoPlayerListenerをインポートします。
     ```java
     import jp.co.geniee.sdk.ads.nativead.GNSNativeVideoPlayerListener;
     import jp.co.geniee.sdk.ads.nativead.GNSNativeVideoPlayerView;
