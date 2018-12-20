@@ -176,7 +176,7 @@ thisパラメータは、アプリのContextを設定します。
 
     |  メソッド名       |   戻り型   |  内容               |
     |-----------------|-------|--------------------------|
-    hasVideoContent() | boolean | 動画広告判定
+    hasVideoContent() | boolean | 動画広告保有判定
 
 
 - ListActivity の実装例：
@@ -342,10 +342,14 @@ Android 動画ネイティブ広告では、従来のクラスに追加して下
 
 thisパラメータは、アプリのContextを設定します。
 
-3. ライフサイクル連携とクリックで画面遷移させるためにActivity連携をします。
-
+3. クリックで画面遷させるためにActivity連携をします。
     ```java
     videoView.setActivity(this);
+    ```
+
+4. ライフサイクル連携をします。
+
+    ```java
     @Override
     protected void onResume() {
         super.onResume();
@@ -372,7 +376,7 @@ thisパラメータは、アプリのContextを設定します。
     ```
 
 
-4. `GNSNativeVideoPlayerListener`イベントリスナーを実装します。
+5. `GNSNativeVideoPlayerListener`イベントリスナーを実装します。
 動画ネイティブプレイヤーイベントは、イベントリスナーの実装クラス経由で通知されます。
 `GNSNativeVideoPlayerListener`のコールバック関数を実装し、
 動画ネイティブプレイヤーイベントの結果を受け取ります。
@@ -407,7 +411,7 @@ thisパラメータは、アプリのContextを設定します。
     ```
 複数ネイティブ広告の振り分け処理には、ロード完了の第一引数の`GNSNativeVideoPlayerView`情報で行います。
 
-5. 動画ネイティブプレイヤーViewをロードします。
+6. 動画ネイティブプレイヤーViewをロードします。
     ```java
     videoView.loadXml(ad.vast_xml);
     ```
