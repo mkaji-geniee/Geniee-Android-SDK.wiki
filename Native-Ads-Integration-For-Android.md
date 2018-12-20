@@ -69,8 +69,7 @@ thisパラメータは、アプリのContextを設定します。
 
 4. `GNNativeAdRequestListener`イベントリスナーを実装します。
 ネイティブ広告ロードイベントは、イベントリスナーの実装クラス経由で通知されます。
-`GNNativeAdRequestListener`のコールバック関数を実装し、
-ネイティブ広告のロードイベントの結果を受け取ります。
+コールバック関数を実装し、ネイティブ広告のロードイベントの結果を受け取ります。
     ```java
     nativeAdRequest.setAdListener(new GNNativeAdRequestListener() {
         @Override
