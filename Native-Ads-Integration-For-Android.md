@@ -67,9 +67,9 @@ Android ネイティブ広告配信には、下記クラスを使用します。
 thisパラメータは、アプリのContextを設定します。  
 `YOUR_SSP_APP_ID` は、Geniee内での枠の管理IDを設定します。
 
-4. `GNNativeAdRequestListener`イベントリスナーを実装します。
-ネイティブ広告ロードイベントは、イベントリスナーの実装クラス経由で通知されます。
-コールバック関数を実装し、ネイティブ広告のロードイベントの結果を受け取ります。
+4. `GNNativeAdRequestListener`のコールバック関数を実装し、
+ネイティブ広告ロードイベントの結果を受け取ります。
+
     ```java
     nativeAdRequest.setAdListener(new GNNativeAdRequestListener() {
         @Override
@@ -88,7 +88,12 @@ thisパラメータは、アプリのContextを設定します。
 配列`nativeAds`の要素数：
     - 1個　`GNNativeAdRequest` 初期化時、APP_IDを１つ指定した場合
 
-5. ネイティブ広告をロードします。
+5. `GNNativeAdRequestListener`イベントリスナーをnativeAdRequestにセットします。
+    ```java
+    nativeAdRequest.setAdListener(new GNNativeAdRequestListener() {
+    ```
+
+6. ネイティブ広告をロードします。
  - 単一広告取得する場合は下記メソッドで広告をロードして下さい
     ```java
     nativeAdRequest.loadAds(this);
@@ -316,7 +321,7 @@ Android 動画ネイティブ広告では、従来のクラスに追加して下
         }
    ```
 
-### 動画ネイティブプレイヤーViewの取得
+### 動画ネイティブ実装方法
 
 1. `GNSNativeVideoPlayerView`とGNSNativeVideoPlayerListenerをインポートします。
     ```java
@@ -324,10 +329,11 @@ Android 動画ネイティブ広告では、従来のクラスに追加して下
     import jp.co.geniee.sdk.ads.nativead.GNSNativeVideoPlayerView;
     ```
 
-2. `GNSNativeVideoPlayerView` のインスタンスを生成します。
+2. `GNSNativeVideoPlayerView` のインスタンスの生成とView追加
   - javaでの生成例
     ```java
     GNSNativeVideoPlayerView videoView = new GNSNativeVideoPlayerView(this);
+    containerView.AddView(videoView);
     ```
   - レイアウトから呼び出す例
     ```java
@@ -376,12 +382,10 @@ thisパラメータは、アプリのContextを設定します。
     ```
 
 
-5. `GNSNativeVideoPlayerListener`イベントリスナーを実装します。
-動画ネイティブプレイヤーイベントは、イベントリスナーの実装クラス経由で通知されます。
-`GNSNativeVideoPlayerListener`のコールバック関数を実装し、
+5. `GNSNativeVideoPlayerListener`のコールバック関数を実装し、
 動画ネイティブプレイヤーイベントの結果を受け取ります。
     ```java
-    videoView.setListener(new GNSNativeVideoPlayerListener() {
+    GNSNativeVideoPlayerListener nativeVideoPlayerListener = new GNSNativeVideoPlayerListener() {
         // Sent when an video ad request succeeded.
         @Override
         public void onVideoReceiveSetting(GNSNativeVideoPlayerView videoView) {
@@ -407,13 +411,28 @@ thisパラメータは、アプリのContextを設定します。
         public void onVideoPlayComplete(GNSNativeVideoPlayerView videoView) {
             Log.i(TAG, "Ad finished playing.");
         }
-     });
+     }
     ```
 複数ネイティブ広告の振り分け処理には、ロード完了の第一引数の`GNSNativeVideoPlayerView`情報で行います。
 
-6. 動画ネイティブプレイヤーViewをロードします。
+6. `GNSNativeVideoPlayerListener`イベントリスナーをVideoViewにセットします。
+    ```java
+    videoView.setListener(nativeVideoPlayerListener);
+    ```
+
+7. vast_xmlを引数に設定し動画のリクエストをします。
     ```java
     videoView.loadXml(ad.vast_xml);
+    ```
+
+8. 動画の準備ができれば動画準備完了判定と動画開始を実行します。
+    ```java
+    @Override
+    public void onVideoReceiveSetting(GNSNativeVideoPlayerView videoView) {
+        if (videoView.isReady()) {
+            videoView.show();
+        }
+    }
     ```
 
 ### 動画ネイティブ時のネイティブ広告のインプレッション報告
@@ -429,3 +448,49 @@ thisパラメータは、アプリのContextを設定します。
             ad.onTrackingImpression();
         }
     }
+    ```
+
+### 端末回転時の対応方法
+- AndroidManifestのActivityに以下のようにandroid:configChanges="orientation|screenSize"パラメータを追加します。
+    ```java
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize">
+    ```
+- Activityに以下メソッドを追加します。
+    ```java
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        final Handler handler = new Handler();
+        handler.post(new Runnable() {
+            @Override
+            public void run() {
+                if (videoView != null) {
+                    videoView.getLayoutParams().height = (int) (videoView.getWidth() / videoView.getMediaFileAspect());
+                }
+            }
+        });
+    }
+    ```
+### 動画の自動再生停止について
+動画ネイティブについては以下のように動画面積が端末コンテンツ表示面積の割合によって再生停止します。
+スクロールによって割合が変化したタイミングや、別アプリに切り替えたタイミングで再生停止されます。
+- 動画再生条件・・・動画面積が端末コンテンツ表示面積の50%以上のとき
+- 動画停止条件・・・動画面積が端末コンテンツ表示面積の50%未満のとき
+
+### 複数動画について
+- 動画表示についてはメモリ負荷を理由に1画面に1つをメモリ推奨しております。
+- 不要となった動画インスタンスは開放を推奨しております。
+
+###ハードウェアアクセラレーションの設定について
+動画を正常に表示する場合、ハードウェアアクセラレーションを設定しなければなりません。
+
+    ```java
+    <application android:hardwareAccelerated="true">
+    </application>
+
+    or
+
+    <activity android:hardwareAccelerated="true"/>
+    ```
