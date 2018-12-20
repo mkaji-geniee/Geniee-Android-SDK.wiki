@@ -298,8 +298,7 @@ Android 動画ネイティブ広告では、従来のクラスに追加して下
 - GNSNativeVideoPlayerView 動画ネイティブプレイヤーViewを提供するためのクラス
 
 ### 動画ネイティブ用データ取得
-動画ネイティブ広告を表示する際にvast_xmlを取得して下さい。
-vast_xmlはGNNativeAdインスタンスからアクセス可能です。
+動画ネイティブ広告を表示する際にGNNativeAdインスタンスからvast_xmlを取得して下さい。
 
 |  名前       |   型   |  内容               |
 |-----------------|-------|--------------------------|
@@ -308,6 +307,15 @@ vast_xmlはGNNativeAdインスタンスからアクセス可能です。
 |  処理の名前       |   戻り型   |  情報の内容               |
 |-----------------|-------|--------------------------|
  hasVideoContent() | boolean | 動画広告判定
+
+   ```java
+        public void onNativeAdsLoaded(GNNativeAd[] nativeAds) {
+            for (final GNNativeAd ad : nativeAds) {
+                Log.i(TAG, ad.hasVideoContent());
+                Log.i(TAG, ad.vast_xml);
+            }
+        }
+   ```
 
 ### 動画ネイティブプレイヤーViewの取得
 
