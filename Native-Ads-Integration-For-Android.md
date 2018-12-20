@@ -236,7 +236,7 @@ String optout_url = nativeAd.optout_url;
 
 ## ネイティブ広告のインプレッション報告
 
-- ネイティブ広告がレンダリングされた時、広告のインプレッションを報告します。
+- ネイティブ広告がロードされた時、広告のインプレッションを報告します。
 - インプレッション報告済みのネイティブ広告に対して、再度報告ができません。
 - 新しい広告表示には、ネイティブ広告を再取得する必要があります。
 
@@ -308,7 +308,7 @@ Android 動画ネイティブ広告では、従来のクラスに追加して下
 |-----------------|-------|--------------------------|
  vast_xml | String | 動画用VastXML
 
-|  メソッド       |   戻り型   |  情報の内容               |
+|  メソッド       |   戻り型   |  内容               |
 |-----------------|-------|--------------------------|
  hasVideoContent() | boolean | 動画広告判定
 
@@ -441,11 +441,11 @@ thisパラメータは、アプリのContextを設定します。
 
     ```java
     public void onVideoReceiveSetting(GNSNativeVideoPlayerView videoView) {
-        if (videoView.isReady()) {
-            videoView.show();
-        }
         if (ad != null) {
             ad.onTrackingImpression();
+        }
+        if (videoView.isReady()) {
+            videoView.show();
         }
     }
     ```
