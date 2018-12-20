@@ -335,6 +335,7 @@ Android 動画ネイティブ広告では、従来のクラスに追加して下
     GNSNativeVideoPlayerView videoView = new GNSNativeVideoPlayerView(this);
     containerView.AddView(videoView);
     ```
+
   - レイアウトから呼び出す例
     ```java
     GNSNativeVideoPlayerView videoPlayerView = findViewById(R.id.videoPlayerView);
@@ -346,12 +347,12 @@ Android 動画ネイティブ広告では、従来のクラスに追加して下
         android:layout_height="match_parent" />
     ```
 
-thisパラメータは、アプリのContextを設定します。
 
 3. クリックで画面遷させるためにActivity連携をします。
     ```java
     videoView.setActivity(this);
     ```
+thisパラメータは、アプリのContextを設定します。
 
 4. ライフサイクル連携をします。
 
@@ -433,6 +434,22 @@ thisパラメータは、アプリのContextを設定します。
             videoView.show();
         }
     }
+    ```
+
+9. オプションで以下値を取得できます。
+    ```java
+    // videoViewの開放
+    videoView.remove();
+    // mute設定
+    setMuted(true);
+    // mute取得
+    getMuted(); // true or false
+    // 動画ファイルの横幅
+    int width = getMediaFileWidth(); // 1600
+    // 動画ファイルの縦幅
+    int height = getMediaFileHeight(); // 900
+    // 動画ファイルのアスペクト比
+    float aspect = getMediaFileAspect(); // 1.777..
     ```
 
 ### 動画ネイティブ時のネイティブ広告のインプレッション報告
