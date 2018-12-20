@@ -317,16 +317,27 @@ vast_xmlはGNNativeAdインスタンスからアクセス可能です。
     import jp.co.geniee.sdk.ads.nativead.GNSNativeVideoPlayerView;
     ```
 
-2. `GNSNativeVideoPlayerView` のインスタンスを初期化します。
-  - 初期化 API の使用例
-    ```
+2. `GNSNativeVideoPlayerView` のインスタンスを生成します。
+  - javaでの生成例
+    ```java
     GNSNativeVideoPlayerView videoView = new GNSNativeVideoPlayerView(this);
     ```
+  - レイアウトから呼び出す例
+    ```java
+    GNSNativeVideoPlayerView videoPlayerView = findViewById(R.id.videoPlayerView);
+    ```
+    ```xml
+    <jp.co.geniee.sdk.ads.nativead.GNSNativeVideoPlayerView
+        android:id="@+id/videoPlayerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+    ```
+
 thisパラメータは、アプリのContextを設定します。
 
 3. ライフサイクル連携とクリックで画面遷移させるためにActivity連携をします。
 
-    ```
+    ```java
     videoView.setActivity(this);
     @Override
     protected void onResume() {
@@ -392,20 +403,6 @@ thisパラメータは、アプリのContextを設定します。
 5. 動画ネイティブプレイヤーViewをロードします。
     ```java
     videoView.loadXml(ad.vast_xml);
-    ```
-6. メインレイアウトに追加します。
-    ```java
-    LinearLayout videoPlayerLayout = findViewById(R.id.videoPlayerLayout);
-    videoPlayerLayout.addView(videoView, new RelativeLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-    ```
-    ```xml
-    <LinearLayout
-        android:id="@+id/videoPlayerLayout"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:gravity="center_horizontal"
-        android:orientation="vertical">
-    </LinearLayout>
     ```
 
 ### 動画ネイティブ時のネイティブ広告のインプレッション報告
