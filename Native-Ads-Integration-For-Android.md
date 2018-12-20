@@ -354,10 +354,10 @@ thisパラメータは、アプリのContextを設定します。
     ```
 
 
-4. `GNNativeAdRequestListener`イベントリスナーを実装します。
-動画ネイティブプレイヤーロードイベントは、イベントリスナーの実装クラス経由で通知されます。
+4. `GNSNativeVideoPlayerListener`イベントリスナーを実装します。
+動画ネイティブプレイヤーイベントは、イベントリスナーの実装クラス経由で通知されます。
 `GNSNativeVideoPlayerListener`のコールバック関数を実装し、
-動画ネイティブプレイヤーロードイベントの結果を受け取ります。
+動画ネイティブプレイヤーイベントの結果を受け取ります。
     ```java
     videoView.setListener(new GNSNativeVideoPlayerListener() {
         // Sent when an video ad request succeeded.
