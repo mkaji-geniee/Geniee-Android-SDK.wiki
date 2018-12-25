@@ -71,7 +71,7 @@ thisパラメータは、アプリのContextを設定します。
 ネイティブ広告ロードイベントの結果を受け取ります。
 
     ```java
-    nativeAdRequest.setAdListener(new GNNativeAdRequestListener() {
+    GNNativeAdRequestListener nativeAdRequestListener = new GNNativeAdRequestListener() {
         @Override
         public void onNativeAdsLoaded(GNNativeAd[] nativeAds) {
         }
@@ -90,7 +90,7 @@ thisパラメータは、アプリのContextを設定します。
 
 5. `GNNativeAdRequestListener`イベントリスナーをnativeAdRequestにセットします。
     ```java
-    nativeAdRequest.setAdListener(new GNNativeAdRequestListener() {
+    nativeAdRequest.setAdListener(nativeAdRequestListener);
     ```
 
 6. ネイティブ広告をロードします。
@@ -462,9 +462,9 @@ thisパラメータは、アプリのContextを設定します。
 ### 端末回転時でも引続き動画を再生する方法
 - AndroidManifestのActivityに以下のようにandroid:configChanges="orientation|screenSize"属性を追加します。
     ```java
-        <activity
-            android:name=".MainActivity"
-            android:configChanges="orientation|screenSize">
+    <activity
+        android:name=".MainActivity"
+        android:configChanges="orientation|screenSize">
     ```
 - Activityに以下メソッドを追加します。
     ```java
