@@ -309,12 +309,12 @@ Android 動画ネイティブ広告では、従来のクラスに追加して下
  hasVideoContent() | boolean | 動画広告保有判定
 
    ```java
-        public void onNativeAdsLoaded(GNNativeAd[] nativeAds) {
-            for (final GNNativeAd ad : nativeAds) {
-                Log.i(TAG, ad.hasVideoContent());
-                Log.i(TAG, ad.vast_xml);
-            }
-        }
+   public void onNativeAdsLoaded(GNNativeAd[] nativeAds) {
+       for (final GNNativeAd ad : nativeAds) {
+           Log.i(TAG, ad.hasVideoContent());
+           Log.i(TAG, ad.vast_xml);
+       }
+   }
    ```
 
 ### 動画ネイティブ実装方法
@@ -415,7 +415,7 @@ thisパラメータは、アプリのContextを設定します。
         public void onVideoPlayComplete(GNSNativeVideoPlayerView videoView) {
             Log.i(TAG, "Ad finished playing.");
         }
-     }
+     };
     ```
 複数ネイティブ広告の振り分け処理には、ロード完了の第一引数の`GNSNativeVideoPlayerView`情報で行います。
 
@@ -425,11 +425,11 @@ thisパラメータは、アプリのContextを設定します。
     ```
 
 7. vast_xmlを引数に設定し動画のリクエストをします。
-- NativeAdからの生成した場合は既にvastXmlが設定されいてるので以下でリクエストできます。
+- NativeAdからの`GNSNativeVideoPlayerView`を生成した場合は既にvastXmlが設定されいてるので以下でリクエストできます。
     ```java
     videoView.load();
     ```
-- 新規で生成した場合は、vast_xmlを引数に設定し動画のリクエスト
+- 新規で`GNSNativeVideoPlayerView`を生成した場合は、vast_xmlを引数に設定し動画のリクエストをします。
     ```java
     videoView.loadXml(ad.vast_xml);
     ```
@@ -438,7 +438,9 @@ thisパラメータは、アプリのContextを設定します。
     ```java
     @Override
     public void onVideoReceiveSetting(GNSNativeVideoPlayerView videoView) {
+        // 動画準備完了判定
         if (videoView.isReady()) {
+            // 動画再生開始
             videoView.show();
         }
     }
