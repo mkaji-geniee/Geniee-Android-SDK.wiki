@@ -71,7 +71,7 @@ thisパラメータは、アプリのContextを設定します。
 ネイティブ広告ロードイベントの結果を受け取ります。
 
     ```java
-    GNNativeAdRequestListener nativeAdRequestListener = new GNNativeAdRequestListener() {
+    GNNativeAdRequestListener nativeListener = new GNNativeAdRequestListener() {
         @Override
         public void onNativeAdsLoaded(GNNativeAd[] nativeAds) {
         }
@@ -81,7 +81,8 @@ thisパラメータは、アプリのContextを設定します。
         @Override
         public boolean onShouldStartInternalBrowserWithClick(String landingURL) {
             return false;
-        });
+        }
+    };
     ```
 受信したネイティブ広告`GNNativeAd`は、配列の`nativeAds`引数で渡されます。  
 複数ネイティブ広告の振り分け処理には、`GNNativeAd`の`zoneID`情報で行います。  
@@ -90,7 +91,7 @@ thisパラメータは、アプリのContextを設定します。
 
 5. `GNNativeAdRequestListener`イベントリスナーをnativeAdRequestにセットします。
     ```java
-    nativeAdRequest.setAdListener(nativeAdRequestListener);
+    nativeAdRequest.setAdListener(nativeListener);
     ```
 
 6. ネイティブ広告をロードします。
