@@ -460,7 +460,7 @@ thisパラメータは、アプリのContextを設定します。
     ```
 
 ### 端末回転時でも引続き動画を再生する方法
-- AndroidManifestのActivityに以下のようにandroid:configChanges="orientation|screenSize"パラメータを追加します。
+- AndroidManifestのActivityに以下のようにandroid:configChanges="orientation|screenSize"属性を追加します。
     ```java
         <activity
             android:name=".MainActivity"
