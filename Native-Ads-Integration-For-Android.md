@@ -330,7 +330,14 @@ Android 動画ネイティブ広告では、従来のクラスに追加して下
     ```
 
 2. `GNSNativeVideoPlayerView` のインスタンスの生成とView追加
-  - javaでの生成例
+
+  - NativeAdからの生成例
+    ```java
+    GNSNativeVideoPlayerView videoView = ((GNNativeAd)ad).getVideoView();
+    containerView.AddView(videoView);
+    ```
+
+  - 新規での生成例
     ```java
     GNSNativeVideoPlayerView videoView = new GNSNativeVideoPlayerView(this);
     containerView.AddView(videoView);
@@ -422,6 +429,11 @@ thisパラメータは、アプリのContextを設定します。
     ```
 
 7. vast_xmlを引数に設定し動画のリクエストをします。
+- NativeAdからの生成した場合は既にvastXmlが設定されいてるので以下でリクエストできます。
+    ```java
+    videoView.load();
+    ```
+- 新規で生成した場合は、vast_xmlを引数に設定し動画のリクエスト
     ```java
     videoView.loadXml(ad.vast_xml);
     ```
@@ -450,21 +462,6 @@ thisパラメータは、アプリのContextを設定します。
     int height = getMediaFileHeight(); // 900
     // 動画ファイルのアスペクト比
     float aspect = getMediaFileAspect(); // 1.777..
-    ```
-
-### 動画ネイティブ時のネイティブ広告のインプレッション報告
-
-- 動画広告の場合には動画広告ロード直後に実装ください。
-
-    ```java
-    public void onVideoReceiveSetting(GNSNativeVideoPlayerView videoView) {
-        if (ad != null) {
-            ad.onTrackingImpression();
-        }
-        if (videoView.isReady()) {
-            videoView.show();
-        }
-    }
     ```
 
 ### 端末回転時でも引続き動画を再生する方法
