@@ -179,11 +179,6 @@ thisパラメータは、アプリのContextを設定します。
     optout_url | String | オプトアウトページURL
     vast_xml | String | 動画用VastXML(詳細は動画ネイティブ項目参照)
 
-    |  メソッド名       |   戻り型   |  内容               |
-    |-----------------|-------|--------------------------|
-    hasVideoContent() | boolean | 動画広告保有判定
-
-
 - ListActivity の実装例：
 管理画面に下記ネイティブ広告の情報を設定した場合
     - title
@@ -310,7 +305,7 @@ Android 動画ネイティブ広告では、従来のクラスに追加して下
 
 |  メソッド       |   戻り型   |  内容               |
 |-----------------|-------|--------------------------|
- hasVideoContent() | boolean | 動画広告判定
+ hasVideoContent() | boolean | 動画広告保有判定
 
    ```java
         public void onNativeAdsLoaded(GNNativeAd[] nativeAds) {
