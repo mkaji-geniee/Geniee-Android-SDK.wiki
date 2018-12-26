@@ -121,7 +121,7 @@ Implementation procedure:
 		   
 	    
 	    // Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:4.0.0' // GenieeSDK
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:5.0.0' // GenieeSDK
 	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:3.0.0'
 	    
 	    // Nend

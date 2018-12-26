@@ -76,7 +76,7 @@ Google Play Services SDKの導入手順は以下の通りです。
 
 	```
     dependencies {
-	    implementation 'jp.co.geniee.gnaddfpfullscreeninterstitialmediationadapter:GNAdDFPFullscreenInterstitialMediationAdapter:4.0.0.0'
+	    implementation 'jp.co.geniee.gnaddfpfullscreeninterstitialmediationadapter:GNAdDFPFullscreenInterstitialMediationAdapter:5.0.0.0'
     }
 	```
 
@@ -120,9 +120,9 @@ Google Play Services SDKの導入手順は以下の通りです。
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 	    
 		// Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:4.0.0' // GenieeSDK
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:5.0.0' // GenieeSDK
 	    implementation 'jp.co.geniee.gnsfullscreeninterstitialadapter:GNSFullscreenInterstitialAdapter:1.0.0'
-	    implementation 'jp.co.geniee.gnaddfpfullscreeninterstitialmediationadapter:GNAdDFPFullscreenInterstitialMediationAdapter:4.0.0.0'
+	    implementation 'jp.co.geniee.gnaddfpfullscreeninterstitialmediationadapter:GNAdDFPFullscreenInterstitialMediationAdapter:5.0.0.0'
 	    
 	    // Nend
 	    implementation 'com.android.support:recyclerview-v7:26.1.0'
@@ -151,7 +151,7 @@ Google Play Services SDKの導入手順は以下の通りです。
 2. プロジェクトにGNSFullscreenInterstitialAdapterを追加します。
   - `libs` フォルダーが存在しない場合、必要に応じて作成します。
   - `libs` フォルダに`GNAdDFPFullscreenInterstitialMediationAdapter`フォルダ配下の以下ファイルをコピーします。<br>
-	    - GNAdDFPFullscreenInterstitialMediationAdapter-4.0.0.0.jar
+	    - GNAdDFPFullscreenInterstitialMediationAdapter-5.0.0.0.jar
 
   - `Module/build.gradle`の`dependencies`に追加します。
 

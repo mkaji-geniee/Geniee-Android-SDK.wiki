@@ -110,7 +110,7 @@ Implementation procedure:
 		   
 	    
 	    // Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:4.0.0' // GenieeSDK
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:5.0.0' // GenieeSDK
 	    implementation 'jp.co.geniee.gnsfullscreeninterstitialadapter:GNSFullscreenInterstitialAdapter:1.0.0'
 	    // Nend
 	    implementation 'com.android.support:recyclerview-v7:26.1.0'

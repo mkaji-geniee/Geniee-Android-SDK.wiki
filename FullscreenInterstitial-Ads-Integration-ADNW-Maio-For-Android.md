@@ -71,7 +71,7 @@
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 		   
 		 // Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:4.0.0' // GenieeSDK
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:5.0.0' // GenieeSDK
 	    implementation 'jp.co.geniee.gnsfullscreeninterstitialadapter:GNSFullscreenInterstitialAdapter-Maio:1.0.0'
     }
  ```
