@@ -45,18 +45,12 @@ Initialize SDK with the global App.
     import jp.co.geniee.gnadsdk.common.GNAdLogger;
     ```
 
-2. Implement `GNNativeAdRequestListener` interface  
-    ```java
-    public class NativeAdSampleActivity extends ListActivity implements GNNativeAdRequestListener {
-    }
-    ```
-
-3. Declare `GNNativeAdRequest` variable  
+2. Declare `GNNativeAdRequest` variable  
     ```java
     GNNativeAdRequest nativeAdRequest;
     ```
 
-4. Initialize `GNNativeAdRequest` instance  
+3. Initialize `GNNativeAdRequest` instance  
   - Initialize API  
     ```
     public GNNativeAdRequest(Context context, String zoneids)
@@ -73,6 +67,27 @@ Initialize SDK with the global App.
 
 thisParameter sets Context of App.  
 `YOUR_SSP_APP_ID` sets managementID of AdZones in Geniee.  
+
+4. Implement the `GNNativeAdRequestListener` callback function,
+Receive the results of native ad load event.
+
+     ```java
+     GNNativeAdRequestListener nativeListener = new GNNativeAdRequestListener () {
+         @Override
+         public void onNativeAdsLoaded (GNNativeAd [] nativeAds) {
+         }
+         @Override
+         public void onNativeAdsFailedToLoad (GNSException e) {
+         }
+         @Override
+         public boolean onShouldStartInternalBrowserWithClick (String landingURL) {
+             return false;
+         }
+     };
+     ```
+The received native ad `GNNativeAd` is passed as an array` nativeAds` argument.
+For multi-native advertisement distribution processing, use `zoneID` information of` GNNativeAd`.
+`GNNativeAdRequest` When one APP_ID is specified at initialization, the number of elements of the array` nativeAds` is one.
 
 5. Set Implementation class of `GNNativeAdRequestListener` interface  
 
@@ -94,18 +109,6 @@ Set the implementation variables of `GNNativeAdRequestListener` interface.
 
 this parameter sets Context of App.
 
-7. Implement `GNNativeAdRequestListener` interface  
-Implement CallBack function of `GNNativeAdRequestListener` to receive the result of native ad loading event.  
-    ```java
-    public abstract void onNativeAdsLoaded(GNNativeAd[] nativeAds);
-    public abstract void onNativeAdsFailedToLoad();
-    public abstract boolean onShouldStartInternalBrowserWithClick(String landingURL);
-    ```
-Received native ads `GNNativeAd` is return by an array of `nativeAds` arguments.  
-Distribution processing of multiple native advertising, done in `GNNativeAd` of` zoneID` information.  
-The number of elements in the array `nativeAds` :  
-    - one : Select one APP_ID when Initialize `GNNativeAdRequest`   
-
 - Example for implement ListActivity：
     ```java
     import jp.co.geniee.sdk.ads.nativead.GNNativeAd;
@@ -113,34 +116,38 @@ The number of elements in the array `nativeAds` :
     import jp.co.geniee.sdk.ads.nativead.GNNativeAdRequestListener;
     import jp.co.geniee.gnadsdk.common.GNAdLogger;
 
-    public class NativeAdSampleActivity extends ListActivity implements GNNativeAdRequestListener {
-    GNNativeAdRequest nativeAdRequest;
+    public class NativeAdSampleActivity extends ListActivity {
+        private GNNativeAdRequest nativeAdRequest;
+        private GNNativeAdRequestListener nativeListener = new GNNativeAdRequestListener() {
+            @Override
+            public void onNativeAdsLoaded(GNNativeAd[] nativeAds) {
+                for(int i=0; i<nativeAds.length; i++) {
+                    queueAds.enqueue(nativeAds[i]);
+                }
+            }
 
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
-        nativeAdRequest = new GNNativeAdRequest(this, "YOUR_SSP_APP_ID");
-        nativeAdRequest.setAdListener(this);
-        //nativeAdRequest.setGeoLocationEnable(true);
-        nativeAdRequest.loadAds(this);
-    }
+            @Override
+            public void onNativeAdsFailedToLoad(GNSException e) {
+                Log.w(TAG, "onNativeAdsFailedToLoad Err " + e.getCode() + ":" + e.getMessage());
+            }
 
-    @Override
-    public void onNativeAdsLoaded(GNNativeAd[] nativeAds) {
-        for(int i=0; i<nativeAds.length; i++) {
-            queueAds.enqueue(nativeAds[i]);
+            @Override
+            public boolean onShouldStartInternalBrowserWithClick(String landingURL) {
+                Log.i("NativeAdSampleActivity","onShouldStartInternalBrowserWithClick : " + landingURL);
+                return false;
+            }
+        };
+        @Override
+        public void onCreate(Bundle savedInstanceState) {
+            nativeAdRequest = new GNNativeAdRequest(this, "YOUR_SSP_APP_ID");
+            nativeAdRequest.setAdListener(this);
+            //nativeAdRequest.setGeoLocationEnable(true);
+            if (zoneId.split(",").length > 1) {
+                nativeAdRequest.multiLoadAds(this);
+            } else {
+                nativeAdRequest.loadAds(this);
+            }
         }
-    }
-
-    @Override
-    public void onNativeAdsFailedToLoad() {
-        Log.w("NativeAdSampleActivity","onNativeAdsFailedToLoad");
-    }
-
-    @Override
-    public boolean onShouldStartInternalBrowserWithClick(String landingURL) {
-        Log.i("NativeAdSampleActivity","onShouldStartInternalBrowserWithClick : " + landingURL);
-        return false;
-    }
     ```
 
 
@@ -171,6 +178,7 @@ You need to render Native Ad based on information of received data.
     app_rating | double | Evaluation of App
     app_storeURL | String | URL of App store
     app_targetAge | String | Target age of App
+    vast_xml | String | VastXML for movie (see video native item for details)
 
 - Example for Implementation of ListActivity：  
 When Setting is information of native ad in dashboard below :
@@ -197,6 +205,8 @@ When Setting is information of native ad in dashboard below :
     }
     ```
 - You can refer to GNNativeAd class to know opt-out information.
+Get opt-out information from SDK
+You can use instance of GNNativeAd nativeAd to access opt-out information
 
 |  Name       |   Type   |   Data   |
 |-----------------|-------|--------------------------|
@@ -204,8 +214,6 @@ When Setting is information of native ad in dashboard below :
   optout_image_url | String | URL of Opt-out image 
   optout_url | String |  URL of Opt-out page 
 
-- Get opt-out information from SDK
-You can use instance of GNNativeAd nativeAd to access opt-out information
 
 ``` java
 String optout_text = nativeAd.optout_text;
@@ -280,3 +288,218 @@ If it returns `true`, you will need to request AppSide `landingURL`.
    ```java
    nativeAdRequest.multiLoadAds(this)
    ```
+
+## Movie Native Ad
+By adding option to allow movies with Native Ad setting information from the management screen, you can acquire video native advertisement.
+
+### Classes and Event Listeners
+For Android video native ads, use the following video player classes in addition to classic classes.
+- GNSNativeVideoPlayerListener Video listener for receiving native player's load results
+- GNSNativeVideoPlayerView Class for providing video native player view
+
+### Data acquisition for movie native
+Get vast_xml from the GNNativeAd instance when displaying video native ads.
+
+| Property | Type | Contents |
+| ----------------- | ------- | -------------------------- |
+ vast_xml | String | VastXML for video
+
+| Method | Return type | Contents |
+| ----------------- | ------- | -------------------------- |
+ hasVideoContent() | boolean | Video ads holding decision
+
+   ```java
+   public void onNativeAdsLoaded(GNNativeAd[] nativeAds) {
+       for (final GNNativeAd ad : nativeAds) {
+           Log.i(TAG, ad.hasVideoContent());
+           Log.i(TAG, ad.vast_xml);
+       }
+   }
+   ```
+
+### Native video implementation method
+
+1. Import `GNSNativeVideoPlayerView` and` GNSNativeVideoPlayerListener`.
+     ```java
+     import jp.co.geniee.sdk.ads.nativead.GNSNativeVideoPlayerListener;
+     import jp.co.geniee.sdk.ads.nativead.GNSNativeVideoPlayerView;
+     ```
+
+
+2. Generate instances of `GNSNativeVideoPlayerView` and add views
+
+  - Example of generation from NativeAd
+    ```java
+    GNSNativeVideoPlayerView videoView = ((GNNativeAd) ad).getVideoView();
+    containerView.AddView (videoView);
+    ```
+    `GNNativeAd`'s vast_xml is set automatically on the` GNSNativeVideoPlayerView` side.
+
+  - New generation example
+    ```java
+    GNSNativeVideoPlayerView videoView = new GNSNativeVideoPlayerView(this);
+    containerView.AddView (videoView);
+    ```
+
+  - Calling from layout
+    ```java
+    GNSNativeVideoPlayerView videoPlayerView = findViewById(R.id.videoPlayerView);
+    ```
+    ```xml
+    <jp.co.geniee.sdk.ads.nativead.GNSNativeVideoPlayerView
+      android:id="@+id/videoPlayerView"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent" />
+    ```
+
+3. Activity cooperation is done in order to shift screen by clicking.
+     ```java
+     videoView.setActivity(this);
+     ```
+This parameter sets the Context of the application.
+
+4. Lifecycle cooperation is carried out.
+
+    ```java
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (videoView != null) {
+            videoView.resume();
+        }
+    }
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (videoView != null) {
+            videoView.pause();
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        // Please describe below if you do not use videoView on other screen
+        if (videoView != null) {
+            videoView.remove();
+        }
+        super.onDestroy();
+    }
+    ```
+
+5. Implement the `GNSNativeVideoPlayerListener` callback function, Receive video native player event results.
+
+    ```java
+    GNSNativeVideoPlayerListener nativeVideoPlayerListener = new GNSNativeVideoPlayerListener() {
+        // Sent when an video ad request succeeded.
+        @Override
+        public void onVideoReceiveSetting(GNSNativeVideoPlayerView videoView) {
+            Log.i(TAG, "onVideoReceiveSetting videoView.isReady()=" + videoView.isReady());
+            if (videoView.isReady()) {
+                videoView.show();
+                Log.i(TAG, "onVideoReceiveSetting videoView.show");
+            }
+        }
+        // Sent when an video ad request failed.
+        // (Network Connection Unavailable, Frequency capping, Out of ad stock)
+        @Override
+        public void onVideoFailWithError(GNSNativeVideoPlayerView videoView, GNSException e) {
+            Log.w(TAG, "Err:" + e.getCode() + " " + e.getMessage()));
+        }
+        // When playback of video ad is started
+        @Override
+        public void onVideoStartPlaying(GNSNativeVideoPlayerView videoView) {
+            Log.i(TAG, "Ad started playing.");
+        }
+        // When playback of video ad is completed
+        @Override
+        public void onVideoPlayComplete(GNSNativeVideoPlayerView videoView) {
+            Log.i(TAG, "Ad finished playing.");
+        }
+     };
+    ```
+
+To distribute multiple native ads, use the `GNSNativeVideoPlayerView` information of the first argument of load completion.
+
+6. Set the `GNSNativeVideoPlayerListener` event listener to VideoView.
+
+    ```java
+    videoView.setListener(nativeVideoPlayerListener);
+    ```
+
+7. Set up GNNativeAd and make a video request.
+
+- When you generate `GNSNativeVideoPlayerView` from` GNNativeAd` (generation example from 2 NativeAd), since vast_xml is already set automatically, you can request it below.
+     ```java
+     videoView.load ();
+     ```
+- When creating a new `GNSNativeVideoPlayerView` (2 new generation example), set` GNNativeAd` as an argument and make a request for animation.
+     ```java
+     videoView.load ((GNNativeAd) ad);
+     ```
+
+8. If you can prepare the movie, it will judge the movie preparation completion and start the movie.
+    ```java
+    @Override
+    public void onVideoReceiveSetting(GNSNativeVideoPlayerView videoView) {
+        // 動画準備完了判定
+        if (videoView.isReady()) {
+            // 動画再生開始
+            videoView.show();
+        }
+    }
+    ```
+
+9. The following values can be acquired as options.
+    ```java
+    // videoViewの開放
+    videoView.remove();
+    // mute設定
+    setMuted(true);
+    // mute取得
+    getMuted(); // true or false
+    // 動画ファイルの横幅
+    int width = getMediaFileWidth(); // 1600
+    // 動画ファイルの縦幅
+    int height = getMediaFileHeight(); // 900
+    // 動画ファイルのアスペクト比
+    float aspect = getMediaFileAspect(); // 1.777..
+    ```
+
+### How to continue to play videos even when the terminal rotates
+- Add the android:configChanges="orientation|screenSize" attribute to the Activity of AndroidManifest as below.
+    ```java
+    <activity
+        android:name=".MainActivity"
+        android:configChanges="orientation|screenSize">
+    ```
+
+- Add the following method to Activity.
+    ```java
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        final Handler handler = new Handler();
+        handler.post(new Runnable() {
+            @Override
+            public void run() {
+                if (videoView != null) {
+                    videoView.getLayoutParams().height = (int) (videoView.getWidth() / videoView.getMediaFileAspect());
+                }
+            }
+        });
+    }
+    ```
+
+### About stopping automatic playback of movies
+As for movie native, the movie area stops playing according to the ratio of the terminal content display area as follows.
+Playback is stopped at the timing when the ratio changes due to scrolling or when switching to another application.
+- Movie playing condition ... When the moving picture area is 50% or more of the terminal contents display area
+- Movie stop condition ... When the moving image area is less than 50% of the terminal contents display area
+
+### About multiple videos
+- For movie display, we recommend one memory per screen due to memory load.
+- It is recommended to release unnecessary video instances.
+
+
+
+
