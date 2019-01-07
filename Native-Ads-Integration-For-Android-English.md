@@ -178,7 +178,6 @@ You need to render Native Ad based on information of received data.
     app_rating | double | Evaluation of App
     app_storeURL | String | URL of App store
     app_targetAge | String | Target age of App
-    vast_xml | String | VastXML for movie (see video native item for details)
 
 - Example for Implementation of ListActivity：  
 When Setting is information of native ad in dashboard below :
@@ -297,22 +296,19 @@ For Android video native ads, use the following video player classes in addition
 - GNSNativeVideoPlayerListener Video listener for receiving native player's load results
 - GNSNativeVideoPlayerView Class for providing video native player view
 
-### Data acquisition for movie native
-Get vast_xml from the GNNativeAd instance when displaying video native ads.
 
-| Property | Type | Contents |
-| ----------------- | ------- | -------------------------- |
- vast_xml | String | VastXML for video
+### Video native ad determination
+When viewing movie native ads, please use hasVideoContent() from GNNativeAd instance to make motion picture judgment.
 
 | Method | Return type | Contents |
 | ----------------- | ------- | -------------------------- |
  hasVideoContent() | boolean | Video ads holding decision
 
+
    ```java
    public void onNativeAdsLoaded(GNNativeAd[] nativeAds) {
        for (final GNNativeAd ad : nativeAds) {
            Log.i(TAG, ad.hasVideoContent());
-           Log.i(TAG, ad.vast_xml);
        }
    }
    ```
@@ -333,7 +329,6 @@ Get vast_xml from the GNNativeAd instance when displaying video native ads.
     GNSNativeVideoPlayerView videoView = ((GNNativeAd) ad).getVideoView();
     containerView.AddView (videoView);
     ```
-    `GNNativeAd`'s vast_xml is set automatically on the` GNSNativeVideoPlayerView` side.
 
   - New generation example
     ```java
@@ -428,13 +423,13 @@ To distribute multiple native ads, use the `GNSNativeVideoPlayerView` informatio
 
 7. Set up GNNativeAd and make a video request.
 
-- When you generate `GNSNativeVideoPlayerView` from` GNNativeAd` (generation example from 2 NativeAd), since vast_xml is already set automatically, you can request it below.
+- When you generate `GNSNativeVideoPlayerView` from` GNNativeAd` (generation example from 2 NativeAd), you can request it below.
      ```java
-     videoView.load ();
+     videoView.load();
      ```
 - When creating a new `GNSNativeVideoPlayerView` (2 new generation example), set` GNNativeAd` as an argument and make a request for animation.
      ```java
-     videoView.load ((GNNativeAd) ad);
+     videoView.load((GNNativeAd) ad);
      ```
 
 8. If you can prepare the movie, it will judge the movie preparation completion and start the movie.

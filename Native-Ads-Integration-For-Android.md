@@ -177,7 +177,6 @@ thisパラメータは、アプリのContextを設定します。
     optout_text | String | オプトアウト情報
     optout_image_url | String | オプトアウト画像URL
     optout_url | String | オプトアウトページURL
-    vast_xml | String | 動画用VastXML(詳細は動画ネイティブ項目参照)
 
 - ListActivity の実装例：
 管理画面に下記ネイティブ広告の情報を設定した場合
@@ -296,12 +295,8 @@ Android 動画ネイティブ広告では、従来のクラスに追加して下
 - GNSNativeVideoPlayerListener 動画ネイティブプレイヤーのロード結果を受け取るためのイベントリスナー
 - GNSNativeVideoPlayerView 動画ネイティブプレイヤーViewを提供するためのクラス
 
-### 動画ネイティブ用データ取得
-動画ネイティブ広告を表示する際にGNNativeAdインスタンスからvast_xmlを取得して下さい。
-
-| プロパティ       |   型   |  内容               |
-|-----------------|-------|--------------------------|
- vast_xml | String | 動画用VastXML
+### 動画ネイティブ広告判定
+動画ネイティブ広告を表示する際にGNNativeAdインスタンスからhasVideoContent()を使って動画判定をして下さい。
 
 |  メソッド       |   戻り型   |  内容               |
 |-----------------|-------|--------------------------|
@@ -311,7 +306,6 @@ Android 動画ネイティブ広告では、従来のクラスに追加して下
    public void onNativeAdsLoaded(GNNativeAd[] nativeAds) {
        for (final GNNativeAd ad : nativeAds) {
            Log.i(TAG, ad.hasVideoContent());
-           Log.i(TAG, ad.vast_xml);
        }
    }
    ```
@@ -331,7 +325,6 @@ Android 動画ネイティブ広告では、従来のクラスに追加して下
     GNSNativeVideoPlayerView videoView = ((GNNativeAd)ad).getVideoView();
     containerView.AddView(videoView);
     ```
-    `GNNativeAd`のvast_xmlが`GNSNativeVideoPlayerView`側に自動でセットされます。
 
   - 新規での生成例
     ```java
@@ -425,7 +418,7 @@ thisパラメータは、アプリのContextを設定します。
     ```
 
 7. `GNNativeAd`を設定し動画のリクエストをします。
-- `GNNativeAd`から`GNSNativeVideoPlayerView`を生成した場合(2 NativeAdからの生成例)は既にvast_xmlが自動セットされいてるので以下でリクエストできます。
+- `GNNativeAd`から`GNSNativeVideoPlayerView`を生成した場合(2 NativeAdからの生成例)は以下でリクエストできます。
     ```java
     videoView.load();
     ```
