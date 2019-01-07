@@ -327,20 +327,20 @@ Android 動画ネイティブ広告では、従来のクラスに追加して下
 
 2. `GNSNativeVideoPlayerView` のインスタンスの生成とView追加
 
-  a NativeAdからの生成例
+  - a NativeAdからの生成例
     ```java
     GNSNativeVideoPlayerView videoView = ((GNNativeAd)ad).getVideoView();
     containerView.AddView(videoView);
     ```
     GNNativeAdのvast_xmlがGNSNativeVideoPlayerView側に自動でセットされます。
 
-  b 新規での生成例
+  - b 新規での生成例
     ```java
     GNSNativeVideoPlayerView videoView = new GNSNativeVideoPlayerView(this);
     containerView.AddView(videoView);
     ```
 
-  c レイアウトから呼び出す例
+  - c レイアウトから呼び出す例
     ```java
     GNSNativeVideoPlayerView videoPlayerView = findViewById(R.id.videoPlayerView);
     ```
