@@ -327,19 +327,20 @@ Android 動画ネイティブ広告では、従来のクラスに追加して下
 
 2. `GNSNativeVideoPlayerView` のインスタンスの生成とView追加
 
-  - NativeAdからの生成例
+  a NativeAdからの生成例
     ```java
     GNSNativeVideoPlayerView videoView = ((GNNativeAd)ad).getVideoView();
     containerView.AddView(videoView);
     ```
+    GNNativeAdのvast_xmlがGNSNativeVideoPlayerView側に自動でセットされます。
 
-  - 新規での生成例
+  b 新規での生成例
     ```java
     GNSNativeVideoPlayerView videoView = new GNSNativeVideoPlayerView(this);
     containerView.AddView(videoView);
     ```
 
-  - レイアウトから呼び出す例
+  c レイアウトから呼び出す例
     ```java
     GNSNativeVideoPlayerView videoPlayerView = findViewById(R.id.videoPlayerView);
     ```
@@ -425,13 +426,13 @@ thisパラメータは、アプリのContextを設定します。
     ```
 
 7. vast_xmlを引数に設定し動画のリクエストをします。
-- NativeAdからの`GNSNativeVideoPlayerView`を生成した場合は既にvastXmlが設定されいてるので以下でリクエストできます。
+- NativeAdからの`GNSNativeVideoPlayerView`を生成した場合(2.a NativeAdからの生成例)は既にvast_xmlが自動セットされいてるので以下でリクエストできます。
     ```java
     videoView.load();
     ```
-- 新規で`GNSNativeVideoPlayerView`を生成した場合は、vast_xmlを引数に設定し動画のリクエストをします。
+- 新規で`GNSNativeVideoPlayerView`を生成した場合(2.b 新規での生成例)は、GNNativeAdを引数に設定し動画をリクエストをします。
     ```java
-    videoView.loadXml(ad.vast_xml);
+    videoView.load((GNNativeAd)ad);
     ```
 
 8. 動画の準備ができれば動画準備完了判定と動画開始を実行します。
