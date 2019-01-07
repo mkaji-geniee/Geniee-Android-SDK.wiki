@@ -86,8 +86,7 @@ thisパラメータは、アプリのContextを設定します。
     ```
 受信したネイティブ広告`GNNativeAd`は、配列の`nativeAds`引数で渡されます。  
 複数ネイティブ広告の振り分け処理には、`GNNativeAd`の`zoneID`情報で行います。  
-配列`nativeAds`の要素数：
-    - 1個　`GNNativeAdRequest` 初期化時、APP_IDを１つ指定した場合
+`GNNativeAdRequest` 初期化時、APP_IDを１つ指定した場合、配列`nativeAds`の要素数は1個になります。
 
 5. `GNNativeAdRequestListener`イベントリスナーをnativeAdRequestにセットします。
     ```java
@@ -222,9 +221,9 @@ String optout_image_url = nativeAd.optout_image_url;
 String optout_url = nativeAd.optout_url;
 ```
 - 広告のオプトアウトのクリック
- 
+
 「optout_url」内容が設定した場合、オプトアウトの文字、画像がクリックされた際に、「optout_url」を外部ブラウザで実行して下さい。
-広告にオプトアウト情報が設定されていない場合はoptout_url が空で返却される場合があります。 
+広告にオプトアウト情報が設定されていない場合はoptout_url が空で返却される場合があります。
 
 - ListActivity 実装例のイメージ
 
@@ -425,8 +424,8 @@ thisパラメータは、アプリのContextを設定します。
     videoView.setListener(nativeVideoPlayerListener);
     ```
 
-7. vast_xmlを引数に設定し動画のリクエストをします。
-- NativeAdからの`GNSNativeVideoPlayerView`を生成した場合(2 NativeAdからの生成例)は既にvast_xmlが自動セットされいてるので以下でリクエストできます。
+7. `GNNativeAd`を設定し動画のリクエストをします。
+- `GNNativeAd`から`GNSNativeVideoPlayerView`を生成した場合(2 NativeAdからの生成例)は既にvast_xmlが自動セットされいてるので以下でリクエストできます。
     ```java
     videoView.load();
     ```
@@ -495,4 +494,3 @@ thisパラメータは、アプリのContextを設定します。
 ### 複数動画について
 - 動画表示についてはメモリ負荷を理由に1画面に1つをメモリ推奨しております。
 - 不要となった動画インスタンスは開放を推奨しております。
-
