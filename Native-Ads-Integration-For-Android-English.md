@@ -436,9 +436,9 @@ To distribute multiple native ads, use the `GNSNativeVideoPlayerView` informatio
     ```java
     @Override
     public void onVideoReceiveSetting(GNSNativeVideoPlayerView videoView) {
-        // 動画準備完了判定
+        // motion preparation ready judgment
         if (videoView.isReady()) {
-            // 動画再生開始
+            // Movie playback start
             videoView.show();
         }
     }
@@ -446,18 +446,18 @@ To distribute multiple native ads, use the `GNSNativeVideoPlayerView` informatio
 
 9. The following values can be acquired as options.
     ```java
-    // videoViewの開放
+    // Release videoView
     videoView.remove();
-    // mute設定
+    // mute setting
     setMuted(true);
-    // mute取得
+    // Acquired mute
     getMuted(); // true or false
-    // 動画ファイルの横幅
+    // Width of the movie file
     int width = getMediaFileWidth(); // 1600
-    // 動画ファイルの縦幅
+    // height of movie file
     int height = getMediaFileHeight(); // 900
-    // 動画ファイルのアスペクト比
-    float aspect = getMediaFileAspect(); // 1.777..
+    // Aspect ratio of movie file
+    float aspect = getMediaFileAspect(); // 1.777 ..
     ```
 
 ### How to continue to play videos even when the terminal rotates
