@@ -445,14 +445,26 @@ thisパラメータは、アプリのContextを設定します。
     videoView.remove();
     // mute設定
     setMuted(true);
-    // mute取得
-    getMuted(); // true or false
-    // 動画ファイルの横幅
+    // mute設定取得
+    getMuted(); // true or false, defaul true
+    // muteボタン表示状態設定
+    setVisibilityMuteButton(true);
+    // muteボタン表示状態取得
+    getVisibilityMuteButton(); // true or false, defaul true
+    // プログレスバー表示状態設定
+    setVisibilityProgressbar(true);
+    // プログレスバー表示状態取得
+    getVisibilityProgressbar(); // true or false, default true
+    // 動画の横幅取得
     int width = getMediaFileWidth(); // 1600
-    // 動画ファイルの縦幅
+    // 動画の縦幅取得
     int height = getMediaFileHeight(); // 900
-    // 動画ファイルのアスペクト比
+    // 動画のアスペクト比取得
     float aspect = getMediaFileAspect(); // 1.777..
+    // 動画の総秒数取得
+    float duration = getDuration(); // 30.000
+    // 現在の再生秒数取得
+    float currentPosition = getCurrentPosition(); // 15.000
     ```
 
 ### 端末回転時でも引続き動画を再生する方法
