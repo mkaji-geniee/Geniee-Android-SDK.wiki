@@ -78,7 +78,7 @@ Implementation procedure:
 	    implementation 'com.android.support.constraint:constraint-layout:1.1.3'	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 		   
 	    // Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:5.1.0' // GenieeSDK
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:5.1.1' // GenieeSDK
 	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Amoad:3.0.0'
     }
  ```
