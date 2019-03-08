@@ -24,118 +24,134 @@ The Google Play Services SDK installation procedure is as follows.
  
 - Geniee SDK
 
-	From the start guide below, you need to install Geniee SDK (`GNAdSDK`) in the application.<br>
+    From the start guide below, you need to install Geniee SDK (`GNAdSDK`) in the application.<br>
 [Start Guide](The-Introduction-of-Advertising-SDK-English)
-	
+    
 - AndroidManifest.xml
 
-	Please set the following permissions to AndroidManifest.xml.
-	
-	```
+    Please set the following permissions to AndroidManifest.xml.
+    
+    ```
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
-	```
-	
+    ```
+    
 - SDK for each add network and adapters
-	
-	It is necessary to set the SDK for each ad network and the adapter to distribute using Mediation function of DFP and Geniee SDK.<br>
-	To set all the ad networks collectively, please refer to the following link introduction method.<br>
-	[Bulk Implementation of All Ad Networks](FullscreenInterstitials-Ads-Integration-ADNW-All-For-Android-English)
-	<br>
+    
+    It is necessary to set the SDK for each ad network and the adapter to distribute using Mediation function of DFP and Geniee SDK.<br>
+    To set all the ad networks collectively, please refer to the following link introduction method.<br>
+    [Bulk Implementation of All Ad Networks](FullscreenInterstitials-Ads-Integration-ADNW-All-For-Android-English)
+    <br>
 
-		
-	Also, in order to use the ad network individually, please select the ad network link from the following and refer to the introduction method.
+        
+    Also, in order to use the ad network individually, please select the ad network link from the following and refer to the introduction method.
 
-	| Ad Network　　　　　　　　　　　　　 | Verified version　　　　|
-	|:-----------|------------:|
-	| [maio](FullscreenInterstitial-Ads-Integration-ADNW-Maio-For-Android) | 1.1.6 |
-	| [AppLovin](FullscreenInterstitial-Ads-Integration-ADNW-Applovin-For-Android) | 8.1.0 | 
-	| [Nend](FullscreenInterstitial-Ads-Integration-ADNW-Nend-For-Android) | 5.0.2 | 
-	| [Zucks](FullscreenInterstitial-Ads-Integration-ADNW-Zucks-For-Android) | 4.6.1 | 
+    | Ad Network　　　　　　　　　　　　　 | Verified version　　　　|
+    |:-----------|------------:|
+    | [maio](FullscreenInterstitial-Ads-Integration-ADNW-Maio-For-Android) | 1.1.6 |
+    | [AppLovin](FullscreenInterstitial-Ads-Integration-ADNW-Applovin-For-Android) | 8.1.0 | 
+    | [Nend](FullscreenInterstitial-Ads-Integration-ADNW-Nend-For-Android) | 5.0.2 | 
+    | [Zucks](FullscreenInterstitial-Ads-Integration-ADNW-Zucks-For-Android) | 4.6.1 | 
+    | [Tapjoy](FullscreenInterstitial-Ads-Integration-ADNW-Tapjoy-For-Android-English) | 12.0.0 |
+    | [UnityAds](FullscreenInterstitial-Ads-Integration-ADNW-UnityAds-For-Android-English) | 2.3.0 |
+    | [Vungle](FullscreenInterstitial-Ads-Integration-ADNW-Vungle-For-Android-English) | 6.3.17 |
+    | [i-mobile](FullscreenInterstitial-Ads-Integration-ADNW-Imobile-For-Android-English) | 2.0.20 |
 
-	
+    
 ## Implementation of SDK for DFP Interstitial Mediation
 ### When implementing with Maven(recommended)
 1.  Add the following to `allprojects> repositories` in` Project> build.gradle`.
 
-	```
-	allprojects {
-		repositories {
-			// GenieeSDK
-			maven { 
-				url 'https://raw.github.com/geniee-ssp/Geniee-Android-SDK/master/repository' 
-			}
-		}
-	}
-	```
+    ```
+    allprojects {
+        repositories {
+            // GenieeSDK
+            maven { 
+                url 'https://raw.github.com/geniee-ssp/Geniee-Android-SDK/master/repository' 
+            }
+        }
+    }
+    ```
     
 2. Add the following to `dependencies` of` Module> build.gradle`.
 
-	```
+    ```
     dependencies {
-	    implementation 'jp.co.geniee.gnaddfpfullscreeninterstitialmediationadapter:GNAdDFPFullscreenInterstitialMediationAdapter:5.0.0.0'
+        implementation 'jp.co.geniee.gnaddfpfullscreeninterstitialmediationadapter:GNAdDFPFullscreenInterstitialMediationAdapter:5.1.0.0'
     }
-	```
+    ```
 
 3. Implementation example
 
 - Project>build.gradle
 
-	```
-	allprojects {
-		repositories {
-			jcenter()
-			google()        	
-			// GenieeSDK
-			maven { 
-			    url 'https://raw.github.com/geniee-ssp/Geniee-Android-SDK/master/repository'
-			}
-			// nendSDK
-			maven {
-			    url 'http://fan-adn.github.io/nendSDK-Android-lib/library'
-			}
-			// Maio SDK
-			maven{
-			    url "https://imobile-maio.github.io/maven"
-			}
-			// ZucksSDK
-			maven {
-        		url 'https://github.com/zucks/ZucksAdNetworkSDK-Maven/raw/master/'
-    		}
-		}
-	}
-	```
+    ```
+    allprojects {
+        repositories {
+            jcenter()
+            google()            
+            // GenieeSDK
+            maven { 
+                url 'https://raw.github.com/geniee-ssp/Geniee-Android-SDK/master/repository'
+            }
+            // nendSDK
+            maven {
+                url 'http://fan-adn.github.io/nendSDK-Android-lib/library'
+            }
+            // Maio SDK
+            maven{
+                url "https://imobile-maio.github.io/maven"
+            }
+            // ZucksSDK
+            maven {
+                url 'https://github.com/zucks/ZucksAdNetworkSDK-Maven/raw/master/'
+            }
+            // Tapjoy SDK
+            maven {
+                url "https://tapjoy.bintray.com/maven"
+            }
+            // VungleSDK
+            maven { 
+                url 'https://jitpack.io' 
+            }
+        }
+    }
+    ```
 
 - Module>build.gradle
 
-	```
-	dependencies {	
-	    implementation fileTree(include: ['*.jar'], dir: 'libs')
-		 // Google SDK
-	    implementation 'com.android.support:appcompat-v7:26.1.0'
-	    implementation 'com.android.support.constraint:constraint-layout:1.1.1'
-	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
-	    
-		// Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:5.0.0' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsfullscreeninterstitialadapter:GNSFullscreenInterstitialAdapter-Nend:1.0.0'
-	    implementation 'jp.co.geniee.gnsfullscreeninterstitialadapter:GNSFullscreenInterstitialAdapter-Maio:1.0.0'
-	    implementation 'jp.co.geniee.gnsfullscreeninterstitialadapter:GNSFullscreenInterstitialAdapter-AppLovin:1.0.0'
-	    implementation 'jp.co.geniee.gnsfullscreeninterstitialadapter:GNSFullscreenInterstitialAdapter-Zucks:1.0.0'
-	    implementation 'jp.co.geniee.gnaddfpfullscreeninterstitialmediationadapter:GNAdDFPFullscreenInterstitialMediationAdapter:5.0.0.0'
-	    
-	    // Nend
-	    implementation 'com.android.support:recyclerview-v7:26.1.0'
-	    implementation 'com.android.support:cardview-v7:26.1.0'
-		
-	    // Vungle
-	    implementation 'com.google.android.gms:play-services-gcm:15.0.1'
+    ```
+    dependencies {  
+        implementation fileTree(include: ['*.jar'], dir: 'libs')
+         // Google SDK
+        implementation 'com.android.support:appcompat-v7:26.1.0'
+        implementation 'com.android.support.constraint:constraint-layout:1.1.1'
+        implementation 'com.google.android.gms:play-services-ads:15.0.1'
+        
+        // Geniee
+        implementation 'jp.co.geniee.gnadsdk:GNAdSDK:5.1.0' // GenieeSDK
+        implementation 'jp.co.geniee.gnsfullscreeninterstitialadapter:GNSFullscreenInterstitialAdapter-Nend:2.0.0'
+        implementation 'jp.co.geniee.gnsfullscreeninterstitialadapter:GNSFullscreenInterstitialAdapter-Maio:2.0.0'
+        implementation 'jp.co.geniee.gnsfullscreeninterstitialadapter:GNSFullscreenInterstitialAdapter-AppLovin:2.0.0'
+        implementation 'jp.co.geniee.gnsfullscreeninterstitialadapter:GNSFullscreenInterstitialAdapter-Zucks:2.0.0'
+        implementation 'jp.co.geniee.gnsfullscreeninterstitialadapter:GNSFullscreenInterstitialAdapter-Tapjoy:2.0.0'
+        implementation 'jp.co.geniee.gnsfullscreeninterstitialadapter:GNSFullscreenInterstitialAdapter-UnityAds:2.0.0'
+        implementation 'jp.co.geniee.gnsfullscreeninterstitialadapter:GNSFullscreenInterstitialAdapter-Vungle:2.0.0'
+        implementation 'jp.co.geniee.gnsfullscreeninterstitialadapter:GNSFullscreenInterstitialAdapter-Imobile:2.0.0'
+        implementation 'jp.co.geniee.gnaddfpfullscreeninterstitialmediationadapter:GNAdDFPFullscreenInterstitialMediationAdapter:5.1.0.0'
+        
+        // Nend
+        implementation 'com.android.support:recyclerview-v7:26.1.0'
+        implementation 'com.android.support:cardview-v7:26.1.0'
+        
+        // Vungle
+        implementation 'com.google.android.gms:play-services-gcm:15.0.1'
     }
-	```
+    ```
 
 ## Introduce libraries manually
 If it followed the `Installing libraries with Maven` procedure, you do not need to do this step.
@@ -156,15 +172,15 @@ Download Geniee Android SDK from the following URL.
 2. Add GNSFullscreenInterstitialAdapter to the project.
   - If the `libs` folder does not exist, create it as necessary.
   - Copy the following files under the `GNSFullscreenInterstitialAdapter ` folder to the` libs` folder. <br>
-	    - GNAdDFPFullscreenInterstitialMediationAdapter-5.0.0.0.jar
+        - GNAdDFPFullscreenInterstitialMediationAdapter-5.1.0.0.jar
 
   - Add to `dependencies` of` Module / build.gradle`.
 
-	```
-	dependencies {
-		implementation fileTree(include: ['*.jar'], dir: 'libs')
-	}
-	```
+    ```
+    dependencies {
+        implementation fileTree(include: ['*.jar'], dir: 'libs')
+    }
+    ```
 
 </details>
 
@@ -180,48 +196,48 @@ If DFP's interstitial fails to load, you can prevent the vacancy of ads by calli
 1. Import the `GNSFullscreenInterstitialAd ` of Geniee SDK.
 
     ```
-	import jp.co.geniee.gnadsdk.common.GNSException;
-	import jp.co.geniee.gnadsdk.fullscreeninterstitial.GNSFullscreenInterstitialAd;
-	import jp.co.geniee.gnadsdk.fullscreeninterstitial.GNSFullscreenInterstitialAdListener;
+    import jp.co.geniee.gnadsdk.common.GNSException;
+    import jp.co.geniee.gnadsdk.fullscreeninterstitial.GNSFullscreenInterstitialAd;
+    import jp.co.geniee.gnadsdk.fullscreeninterstitial.GNSFullscreenInterstitialAdListener;
 
     ```
 
 2. Create an instance of `GNSFullscreenInterstitialAd ` in Geniee SDK by specifying` ZoneID`.
 
-	```
+    ```
    private PublisherInterstitialAd mPublisherInterstitialAd;
    private GNSFullscreenInterstitialAd mGNSFullscreenInterstitialAd;
 
    setContentView(R.layout.activity_main);
    mPublisherInterstitialAd = new PublisherInterstitialAd(this);
    mGNSFullscreenInterstitialAd = new GNSFullscreenInterstitialAd("YOUR_SSP_APP_ID", MainActivity.this);
-	```
+    ```
 
 3. Implement the Geniee SDK `GNSFullscreenInterstitialAdListener ` interface.
 
-	```
-	mGNSFullscreenInterstitialAd.setFullscreenInterstitialAdListener(new GNSFullscreenInterstitialAdListener() {
-	   @Override
-	   public void fullscreenInterstitialAdDidReceiveAd() {
-	       Log.i("GNSFullscreen", "Fullscreen interstitial loaded.");
-	   }
-	   @Override
-	   public void fullscreenInterstitialAdWillPresentScreen(String adName) {
-	       Log.i("GNSFullscreen", "Fullscreen interstitial present.(" + adName + ")");
-	   }
-	   @Override
-	   public void fullscreenInterstitialAdDidClose(String adName) {
-	       Log.i("GNSFullscreen", "Fullscreen interstitial has been closed(" + adName + ")");
-	   }
-	   @Override
-	   public void didFailToLoadWithError(GNSException e) {
-	       Log.i("GNSFullscreen", "Fullscreen interstitial load failed。(" + e.getAdnetworkName() +
-	       	" Code:" + e.getCode() + " " +
-	       	 e.getMessage());
-	   }
-	});
+    ```
+    mGNSFullscreenInterstitialAd.setFullscreenInterstitialAdListener(new GNSFullscreenInterstitialAdListener() {
+       @Override
+       public void fullscreenInterstitialAdDidReceiveAd() {
+           Log.i("GNSFullscreen", "Fullscreen interstitial loaded.");
+       }
+       @Override
+       public void fullscreenInterstitialAdWillPresentScreen(String adName) {
+           Log.i("GNSFullscreen", "Fullscreen interstitial present.(" + adName + ")");
+       }
+       @Override
+       public void fullscreenInterstitialAdDidClose(String adName) {
+           Log.i("GNSFullscreen", "Fullscreen interstitial has been closed(" + adName + ")");
+       }
+       @Override
+       public void didFailToLoadWithError(GNSException e) {
+           Log.i("GNSFullscreen", "Fullscreen interstitial load failed。(" + e.getAdnetworkName() +
+            " Code:" + e.getCode() + " " +
+             e.getMessage());
+       }
+    });
 
-	```
+    ```
 
 4. Implement the `loadRequest` method of the Geniee SDK RewardVideo on the method` onAdFailedToLoad `which is invoked if DFP Load fails.
 
@@ -253,7 +269,7 @@ If DFP's interstitial fails to load, you can prevent the vacancy of ads by calli
     }
     ```
 
-	- If you want to show another interstitial after presented one ad, you need to make a load request again.
+    - If you want to show another interstitial after presented one ad, you need to make a load request again.
 
 5. Check that loadAd / loadRequest is completed in the order of DFP → Geniee SDK and display the FullscreenInterstitial by `show` method.
 
@@ -266,13 +282,13 @@ If DFP's interstitial fails to load, you can prevent the vacancy of ads by calli
             mGNSFullscreenInterstitialAd.show();
         }       
     ```
-	- Please be sure to execute show after loading DFP.
+    - Please be sure to execute show after loading DFP.
 
 
 6. We will link the activity life cycle to the process. This stitching is used to control stop and restart of advertisements.
     
     ```
-	 @Override
+     @Override
     protected void onStart() {
         super.onStart();
         if (mGNSFullscreenInterstitialAd != null) {

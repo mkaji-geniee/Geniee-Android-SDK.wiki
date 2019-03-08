@@ -6,18 +6,18 @@ SDK 導入トラブルの解析には、Debugログ出力することで、原�
 ## Debugログ出力の設定
 
 - ログ出力フラグを設定します。
-	- 動画リワード以外 
+	- コードに記入する場合
 		- コードに以下を記述します。
     
     ```
     adView.setLogPriority(GNAdLogger.INFO);
     ```
-	- 動画リワード
+	- AndroidManifestに記載する場合
 		- マニフェストファイルの`<application>`に記述します。
     
     ```
     <meta-data
-        android:name="jp.co.geniee.gnadsdk.rewardvideo.gnslogger.priority"
+        android:name="jp.co.geniee.gnadsdk.common.gnadlogger.priority"
         android:value="INFO" />
 
     ```

@@ -42,6 +42,14 @@ Implementation procedure:
 			maven {
 			    url 'https://github.com/zucks/ZucksAdNetworkSDK-Maven/raw/master/'
 			}
+			// Tapjoy SDK
+			maven {
+				url "https://tapjoy.bintray.com/maven"
+			}
+			// VungleSDK
+			maven { 
+				url 'https://jitpack.io' 
+			}
 		}
 	}
 	    
@@ -55,7 +63,7 @@ Implementation procedure:
 	    implementation 'com.android.support.constraint:constraint-layout:1.1.1'
 	    
 	    // Geniee
-	       implementation 'jp.co.geniee.gnsfullscreeninterstitialadapter:GNSFullscreenInterstitialAdapter:1.0.0'
+	       implementation 'jp.co.geniee.gnsfullscreeninterstitialadapter:GNSFullscreenInterstitialAdapter:2.0.0'
 	    
 	    // Nend
 	    implementation 'com.android.support:recyclerview-v7:26.1.0'
@@ -63,6 +71,8 @@ Implementation procedure:
 		
 	    // Vungle Optional Google Play Services
 	    implementation 'com.google.android.gms:play-services-location:15.0.1'
+	    // Vungle Optional Google Play Services
+       implementation 'com.google.android.gms:play-services-location:15.0.1'
 	}
 	    
 	```
@@ -93,6 +103,14 @@ Implementation procedure:
 			maven {
 			    url 'https://github.com/zucks/ZucksAdNetworkSDK-Maven/raw/master/'
 			}
+			// Tapjoy SDK
+			maven {
+				url "https://tapjoy.bintray.com/maven"
+			}
+			// VungleSDK
+			maven { 
+				url 'https://jitpack.io' 
+			}
 		}
 	}
 	
@@ -110,11 +128,12 @@ Implementation procedure:
 		   
 	    
 	    // Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:5.0.0' // GenieeSDK
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:5.1.0' // GenieeSDK
 	    implementation 'jp.co.geniee.gnsfullscreeninterstitialadapter:GNSFullscreenInterstitialAdapter:1.0.0'
 	    // Nend
-	    implementation 'com.android.support:recyclerview-v7:26.1.0'
 	    implementation 'com.android.support:cardview-v7:26.1.0'
+	    // Vungle Optional Google Play Services
+       implementation 'com.google.android.gms:play-services-location:15.0.1'
     }
  	```
  
@@ -131,7 +150,7 @@ Download Geniee Android SDK from the following URL.
 
 - **[Geniee-Android-SDK](https://github.com/geniee-ssp/Geniee-Android-SDK/releases)**
 
-Please check with your sales representative for `Fullscreen Interstitial - Adnws - Android - SDK` required for` manually installing libraries `.
+Please check with your sales representative for `FullscreenInterstitial-Adnws-Android-SDK` required for` manually installing libraries `.
 
 ### Placing the Local Library
 
@@ -145,6 +164,10 @@ Please check with your sales representative for `Fullscreen Interstitial - Adnws
 	    - GNSFullscreenInterstitialAdapter-Maio-1.0.0.jar
 	    - GNSFullscreenInterstitialAdapter-Nend-1.0.0.jar
 	    - GNSFullscreenInterstitialAdapter-Zucks-1.0.0.jar
+	    - GNSFullscreenInterstitialAdapter-Vungle-2.0.0.jar
+	    - GNSFullscreenInterstitialAdapter-UnityAds-2.0.0.jar
+	    - GNSFullscreenInterstitialAdapter-Tapjoy-2.0.0.jar
+	    - GNSFullscreenInterstitialAdapter-Imobile-2.0.0.jar
 
 	   
   - Copy the following files under the `RewardVideo-Adnws-Android-SDK` folder to the `libs` folder. <br>
@@ -153,6 +176,18 @@ Please check with your sales representative for `Fullscreen Interstitial - Adnws
 	    - maio-1.1.6.aar
 	    - nend-sdk-5.0.2.aar
 	    - ZucksAdNetworkSDK-4.6.1.jar
+	    - tapjoyconnectlibrary-12.0.0.jar
+	    - unity-ads-2.3.0.aar
+	    - VNG-moat-mobile-app-kit-2.2.0.jar
+	    - converter-gson-2.2.0.jar
+	    - fetch-1.1.5.jar
+	    - gson-2.7.jar
+	    - logging-interceptor-3.7.0.jar
+	    - okhttp-3.7.0.jar
+	    - okio-1.12.0.jar
+	    - retrofit-2.2.0.jar
+	    - vungle-android-sdk-6.3.17.jar
+	    - imobileSdkAds.jar
 	    
   - Add it to `allprojects>repositories` in `Project/build.gradle`.
 
@@ -188,8 +223,9 @@ Please check with your sales representative for `Fullscreen Interstitial - Adnws
 			 
 			// Nend
 			implementation(name:'nend-sdk-5.0.2', ext:'aar')
-			implementation 'com.android.support:recyclerview-v7:26.1.0'
 			implementation 'com.android.support:cardview-v7:26.1.0'
+			// Vungle Optional Google Play Services
+		   implementation 'com.google.android.gms:play-services-location:15.0.1'
 		}
   	  ```
     
@@ -226,6 +262,46 @@ Write the necessary information in the manifest file AndroidManifest.xml.
 		<meta-data
 			android:name="applovin.sdk.key"
 			android:value="YOUR_APPLOVIN_SDK_KEY_HERE" />
+			
+			
+		<!-- Tapjoy -->
+		<activity
+		    android:name="com.tapjoy.TJAdUnitActivity"
+		    android:configChanges="orientation|keyboardHidden|screenSize"
+		    android:hardwareAccelerated="true"
+		    android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
+		<activity
+		    android:name="com.tapjoy.mraid.view.ActionHandler"
+		    android:configChanges="orientation|keyboardHidden|screenSize" />
+		<activity
+		    android:name="com.tapjoy.mraid.view.Browser"
+		    android:configChanges="orientation|keyboardHidden|screenSize" />
+		<activity
+		    android:name="com.tapjoy.TJContentActivity"
+		    android:configChanges="orientation|keyboardHidden|screenSize"
+		    android:theme="@android:style/Theme.Translucent.NoTitleBar"
+		    android:hardwareAccelerated="true" />
+		    
+		 <!--Vungle Activities-->
+		 <activity
+		 	android:name="com.vungle.warren.ui.VungleActivity"
+		  	android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
+		  	android:launchMode="singleTop"
+		  	android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
+		 <activity
+		  	android:name="com.vungle.warren.ui.VungleFlexViewActivity"
+		  	android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
+		  	android:hardwareAccelerated="true"
+		  	android:launchMode="singleTop"
+		  	android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+		  	
+		  <!--Vungle Required Permissions-->
+		  <uses-permission android:name="android.permission.INTERNET" />
+		  <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="18" />
+		  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+		
+		  <!--Optional Permissions-->
+		  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 	    ```
     
 	</details>

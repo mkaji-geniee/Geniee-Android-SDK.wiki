@@ -52,7 +52,7 @@ The Google Play Services SDK installation procedure is as follows.
 
 	```
     dependencies {
-	    implementation 'jp.co.geniee.gnaddfprewardmediationadapter:GNAdDFPBannerMediationAdapter:5.0.0.0'
+	    implementation 'jp.co.geniee.gnaddfprewardmediationadapter:GNAdDFPBannerMediationAdapter:5.1.0.0'
     }
 	```
 
@@ -84,8 +84,8 @@ The Google Play Services SDK installation procedure is as follows.
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 	    
 		// Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:5.0.0' // GenieeSDK
-	    implementation 'jp.co.geniee.gnaddfprewardmediationadapter:GNAdDFPBannerMediationAdapter:5.0.0.0'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:5.1.0' // GenieeSDK
+	    implementation 'jp.co.geniee.gnaddfprewardmediationadapter:GNAdDFPBannerMediationAdapter:5.1.0.0'
     }
 	```
 
@@ -106,7 +106,7 @@ Download Geniee Android SDK from the following URL.
 2. Add GNSRewardAdapter to the project.
 	- If the `libs` folder does not exist, create it as necessary.
 	- Copy the following files under the `GNAdDFPBannerMediationAdapter` folder to the` libs` folder. <br>
-	- GNAdDFPBannerMediationAdapter-5.0.0.0.jar
+	- GNAdDFPBannerMediationAdapter-5.1.0.0.jar
 
 	- Add to `dependencies` of` Module/build.gradle`.	```
 	dependencies {

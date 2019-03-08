@@ -5,21 +5,21 @@ Please do not output logs when you release application.
 
 
 - Set the log output flag.
-	- Other than video reward 
+	- When setting with code
 		- Write the following in the code.
-    
-    ```
-    adView.setLogPriority(GNAdLogger.INFO);
-    ```
-	- Video Reward
+	    
+	    ```
+	    adView.setLogPriority(GNAdLogger.INFO);
+	    ```
+	- To write on AndroidManifest
 		- Write it in `<application>` of the manifest file.
     
-    ```
-    <meta-data
-        android:name="jp.co.geniee.gnadsdk.rewardvideo.gnslogger.priority"
-        android:value="INFO" />
-
-    ```
+	    ```
+	    <meta-data
+	        android:name="jp.co.geniee.gnadsdk.common.gnadlogger.priority"
+	        android:value="INFO" />
+	
+	    ```
 
 - Log output flag setting list
 
