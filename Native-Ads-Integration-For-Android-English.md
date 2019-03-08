@@ -507,6 +507,9 @@ Playback is stopped at the timing when the ratio changes due to scrolling or whe
 - For movie display, we recommend one memory per screen due to memory load.
 - It is recommended to release unnecessary video instances.
 
-
-
+### Regulation of video advertisement
+About video advertisement advertiser and optout-url display
+Please be sure to go.
+If there are reasons such as not wanting to display due to the characteristics of the application
+Please consult Geniee representative.
 
