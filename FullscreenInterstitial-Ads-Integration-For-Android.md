@@ -155,3 +155,5 @@ Android 動画広告配信には、下記クラスを使用します。
 mFullscreenInterstitial.onDestroy()の実装は除外してください。 
 mFullscreenInterstitial.onDestroy()を実装すると全画面インステ内のデータが破棄されます。
 
+## より高単価な広告を表示する実装方法
+[[より高単価な広告を表示する実装方法|Show-expensive-ads]]
