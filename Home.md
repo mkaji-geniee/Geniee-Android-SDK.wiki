@@ -44,7 +44,6 @@
   - [[よくある質問(Ｑ＆Ａ)|QA-For-Android]]
   - [[Debugログ出力|Debug-Log-For-Android]]
   - [[SDKバージョンの確認|Confirm-SDK-Version]]
-  - [[より高単価な広告を表示する実装方法|Show-expensive-ads]]
 
 ## English
 
