@@ -470,6 +470,8 @@ To distribute multiple native ads, use the `GNSNativeVideoPlayerView` informatio
     float duration = getDuration(); // 30.000
     // of the current playback number of seconds acquisition
     float currentPosition = getCurrentPosition(); // 15.000
+    // playing judgment
+    isPlaying(); // true or false
     ```
 
 ### How to continue to play videos even when the terminal rotates

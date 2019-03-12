@@ -465,6 +465,8 @@ thisパラメータは、アプリのContextを設定します。
     float duration = getDuration(); // 30.000
     // 現在の再生秒数取得
     float currentPosition = getCurrentPosition(); // 15.000
+    // 再生中判定
+    isPlaying(); // true or false
     ```
 
 ### 端末回転時でも引続き動画を再生する方法
