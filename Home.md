@@ -44,7 +44,7 @@
   - [[よくある質問(Ｑ＆Ａ)|QA-For-Android]]
   - [[Debugログ出力|Debug-Log-For-Android]]
   - [[SDKバージョンの確認|Confirm-SDK-Version]]
- 
+
 ## English
 
 #### Getting Started
