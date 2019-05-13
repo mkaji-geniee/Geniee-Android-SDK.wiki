@@ -1,4 +1,6 @@
-**Geniee SDKマニュアルは https://developers.geniee.co.jp へ移動しました。**
+**Geniee SDKマニュアルは https://developers.geniee.co.jp へ移動しました。
+6/15にこのwikiページは閉鎖されます。
+**
 
 ## Geniee Android SDK
 
