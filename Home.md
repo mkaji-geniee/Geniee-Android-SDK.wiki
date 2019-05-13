@@ -1,3 +1,6 @@
+Geniee SDKマニュアルは https://developers.geniee.co.jp へ移動しました。
+ブックマーク登録されてる方は、再登録ください。
+
 ## Geniee Android SDK
 
 ### スタートガイド
