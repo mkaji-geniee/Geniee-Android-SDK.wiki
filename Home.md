@@ -7,6 +7,8 @@ Geniee SDKマニュアルは https://developers.geniee.co.jp へ移動しまし�
 <font color="red">This is some text!</font>
 These are <b style='color:red'>red words</b>.
 
+<span style="color:orange;">Word up</span>
+
 - ![#f03c15](https://placehold.it/15/f03c15/000000?text=+) `#f03c15`
 - ![#c5f015](https://placehold.it/15/c5f015/000000?text=+) `#c5f015`
 - ![#1589F0](https://placehold.it/15/1589F0/000000?text=+) `#1589F0`
