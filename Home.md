@@ -3,6 +3,10 @@ Geniee SDKマニュアルは https://developers.geniee.co.jp へ移動しまし�
 
 <span style="color: red; ">赤文字</span>
 
+<p style='color:red'>This is some red text.</p>
+<font color="red">This is some text!</font>
+These are <b style='color:red'>red words</b>.
+
 ## Geniee Android SDK
 
 ### スタートガイド
