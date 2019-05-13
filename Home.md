@@ -1,6 +1,7 @@
 **Geniee SDKマニュアルは https://developers.geniee.co.jp へ移動しました。**
 
 
+<a><img src="http://dump.thecybershadow.net/6c736bfd11ded8cdc5e2bda009a6694a/colortext.svg"/></a>
 <svg version="1.1" 
      xmlns="http://www.w3.org/2000/svg"
      xmlns:xlink="http://www.w3.org/1999/xlink"
