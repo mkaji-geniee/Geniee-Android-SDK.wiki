@@ -1,9 +1,7 @@
 **Geniee SDKマニュアルは https://developers.geniee.co.jp へ移動しました。**
 
 ```diff
-+ this will be highlighted in green
-- this will be highlighted in red
-- **Geniee SDKマニュアルは https://developers.geniee.co.jp へ移動しました。**
+- Geniee SDKマニュアルは https://developers.geniee.co.jp へ移動しました。
 ```
 
 ## Geniee Android SDK
