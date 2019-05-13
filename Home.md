@@ -1,6 +1,8 @@
 Geniee SDKマニュアルは https://developers.geniee.co.jp へ移動しました。
 ブックマーク登録されてる方は、再登録ください。
 
+<span style="color: red; ">赤文字</span>
+
 ## Geniee Android SDK
 
 ### スタートガイド
