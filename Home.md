@@ -1,9 +1,5 @@
 **Geniee SDKマニュアルは https://developers.geniee.co.jp へ移動しました。**
 
-```diff
-- Geniee SDKマニュアルは https://developers.geniee.co.jp へ移動しました。
-```
-
 ## Geniee Android SDK
 
 ### スタートガイド
