@@ -1,11 +1,9 @@
 **Geniee SDKマニュアルは https://developers.geniee.co.jp へ移動しました。**
 
-
-<a><img src="http://dump.thecybershadow.net/6c736bfd11ded8cdc5e2bda009a6694a/colortext.svg"/></a>
-<text font-size="16" x="10" y="20">
-  <tspan fill="red">**Geniee SDKマニュアルは https://developers.geniee.co.jp へ移動しました。**</tspan>,
-  <tspan fill="green">world</tspan>!
-</text>
+```diff
++ this will be highlighted in green
+- this will be highlighted in red
+```
 
 ## Geniee Android SDK
 
