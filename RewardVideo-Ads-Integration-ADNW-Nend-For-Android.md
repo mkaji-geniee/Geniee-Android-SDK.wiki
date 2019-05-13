@@ -37,7 +37,7 @@
  ```
     dependencies {
     	// Geniee
-        implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Nend:3.0.0'
+        implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Nend:3.0.1'
 	    
 	    // Nend
 	    implementation 'com.android.support:cardview-v7:26.1.0'
@@ -77,8 +77,8 @@
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 		   
 	    // Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:5.1.1' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Nend:3.0.0'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:5.1.2' // GenieeSDK
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Nend:3.0.1'
 	    
 	    // Nend
 	    implementation 'com.android.support:cardview-v7:26.1.0'
@@ -105,7 +105,7 @@
 2. プロジェクトにGNSRewardAdapterを追加します。
   - `libs` フォルダーが存在しない場合、必要に応じて作成します。
   - `libs` フォルダに`GNSRewardAdapter`フォルダ配下の以下ファイルをコピーします。<br>
-	    - GNSRewardAdapter-Nend-3.0.0.jar
+	    - GNSRewardAdapter-Nend-3.0.1.jar
   - `libs` フォルダに`RewardVideo-Adnws-Android-SDK`フォルダ配下の以下ファイルをコピーします。<br>
   	    - nend-sdk-5.0.2.aar
   - `Project/build.gradle`の`allprojects> repositories`に追加します。

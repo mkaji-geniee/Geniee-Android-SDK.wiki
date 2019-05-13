@@ -36,7 +36,7 @@ Implementation procedure:
 	```
     dependencies {
 	    // Geniee
-        implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Nend:3.0.0'
+        implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Nend:3.0.1'
 	    
 	    // Nend
 	    implementation 'com.android.support:cardview-v7:26.1.0'
@@ -76,8 +76,8 @@ Implementation procedure:
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 		   
 	    // Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:5.1.1' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Nend:3.0.0'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:5.1.2' // GenieeSDK
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Nend:3.0.1'
 	    
 	    // Nend
 	    implementation 'com.android.support:recyclerview-v7:26.1.0'
@@ -108,7 +108,7 @@ Please check with your sales representative for `RewardVideo-Adnws-Android-SDK` 
   - If the `libs` folder does not exist, create it as necessary.
   - Copy the following files under the `GNSRewardAdapter` folder to the `libs` folder. <br>
   
-	    - GNSRewardAdapter-Nend-3.0.0.jar
+	    - GNSRewardAdapter-Nend-3.0.1.jar
   - Copy the following files under the `RewardVideo-Adnws-Android-SDK` folder to the `libs` folder. <br>
   	    - nend-sdk-5.0.2.aar
   - Add it to `allprojects>repositories` in `Project/build.gradle`.

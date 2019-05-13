@@ -81,7 +81,7 @@ The Google Play Services SDK installation procedure is as follows.
 
     ```
     dependencies {
-        implementation 'jp.co.geniee.gnaddfpfullscreeninterstitialmediationadapter:GNAdDFPFullscreenInterstitialMediationAdapter:5.1.1.0'
+        implementation 'jp.co.geniee.gnaddfpfullscreeninterstitialmediationadapter:GNAdDFPFullscreenInterstitialMediationAdapter:5.1.2.0'
     }
     ```
 
@@ -133,7 +133,7 @@ The Google Play Services SDK installation procedure is as follows.
         implementation 'com.google.android.gms:play-services-ads:15.0.1'
         
         // Geniee
-        implementation 'jp.co.geniee.gnadsdk:GNAdSDK:5.1.1' // GenieeSDK
+        implementation 'jp.co.geniee.gnadsdk:GNAdSDK:5.1.2' // GenieeSDK
         implementation 'jp.co.geniee.gnsfullscreeninterstitialadapter:GNSFullscreenInterstitialAdapter-Nend:2.0.0'
         implementation 'jp.co.geniee.gnsfullscreeninterstitialadapter:GNSFullscreenInterstitialAdapter-Maio:2.0.0'
         implementation 'jp.co.geniee.gnsfullscreeninterstitialadapter:GNSFullscreenInterstitialAdapter-AppLovin:2.0.0'
@@ -142,7 +142,7 @@ The Google Play Services SDK installation procedure is as follows.
         implementation 'jp.co.geniee.gnsfullscreeninterstitialadapter:GNSFullscreenInterstitialAdapter-UnityAds:2.0.0'
         implementation 'jp.co.geniee.gnsfullscreeninterstitialadapter:GNSFullscreenInterstitialAdapter-Vungle:2.0.0'
         implementation 'jp.co.geniee.gnsfullscreeninterstitialadapter:GNSFullscreenInterstitialAdapter-Imobile:2.0.0'
-        implementation 'jp.co.geniee.gnaddfpfullscreeninterstitialmediationadapter:GNAdDFPFullscreenInterstitialMediationAdapter:5.1.1.0'
+        implementation 'jp.co.geniee.gnaddfpfullscreeninterstitialmediationadapter:GNAdDFPFullscreenInterstitialMediationAdapter:5.1.2.0'
         
         // Nend
         implementation 'com.android.support:recyclerview-v7:26.1.0'
@@ -172,7 +172,7 @@ Download Geniee Android SDK from the following URL.
 2. Add GNSFullscreenInterstitialAdapter to the project.
   - If the `libs` folder does not exist, create it as necessary.
   - Copy the following files under the `GNSFullscreenInterstitialAdapter ` folder to the` libs` folder. <br>
-        - GNAdDFPFullscreenInterstitialMediationAdapter-5.1.1.0.jar
+        - GNAdDFPFullscreenInterstitialMediationAdapter-5.1.2.0.jar
 
   - Add to `dependencies` of` Module / build.gradle`.
 

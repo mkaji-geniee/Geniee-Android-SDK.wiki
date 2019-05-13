@@ -68,7 +68,7 @@ Google Play Services SDKの導入手順は以下の通りです。
 
 	```
     dependencies {
-	    implementation 'jp.co.geniee.gnaddfprewardmediationadapter:GNAdDFPRewardMediationAdapter:5.1.1.0'
+	    implementation 'jp.co.geniee.gnaddfprewardmediationadapter:GNAdDFPRewardMediationAdapter:5.1.2.0'
     }
 	```
 
@@ -116,9 +116,9 @@ Google Play Services SDKの導入手順は以下の通りです。
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 	    
 		// Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:5.1.1' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:3.0.0'
-	    implementation 'jp.co.geniee.gnaddfprewardmediationadapter:GNAdDFPRewardMediationAdapter:5.1.1.0'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:5.1.2' // GenieeSDK
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:3.0.1'
+	    implementation 'jp.co.geniee.gnaddfprewardmediationadapter:GNAdDFPRewardMediationAdapter:5.1.2.0'
 	    
 	    // Nend
 	    implementation 'com.android.support:recyclerview-v7:26.1.0'
@@ -147,7 +147,7 @@ Google Play Services SDKの導入手順は以下の通りです。
 2. プロジェクトにGNSRewardAdapterを追加します。
   - `libs` フォルダーが存在しない場合、必要に応じて作成します。
   - `libs` フォルダに`GNAdDFPRewardMediationAdapter`フォルダ配下の以下ファイルをコピーします。<br>
-	    - GNAdDFPRewardMediationAdapter-5.1.1.0.jar
+	    - GNAdDFPRewardMediationAdapter-5.1.2.0.jar
 
   - `Module/build.gradle`の`dependencies`に追加します。
 

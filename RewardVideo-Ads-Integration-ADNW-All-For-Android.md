@@ -62,7 +62,7 @@ allprojects {
     	implementation 'com.android.support.constraint:constraint-layout:1.1.3'
 	    
     	// Geniee
-    	implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:3.0.0'
+    	implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:3.0.1'
 	    
     	// Nend
     	implementation 'com.android.support:cardview-v7:26.1.0'
@@ -119,8 +119,8 @@ allprojects {
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 	    
 		// Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:5.1.1' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:3.0.0'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:5.1.2' // GenieeSDK
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:3.0.1'
 	    
 	    // Nend
 	    implementation 'com.android.support:cardview-v7:26.1.0'
@@ -153,15 +153,15 @@ allprojects {
   - `libs` フォルダーが存在しない場合、必要に応じて作成します。
   - `libs` フォルダに`GNSRewardAdapter`フォルダ配下の以下ファイルをコピーします。
   
-	    - GNSRewardAdapter-AdColony-3.0.0.jar
-	    - GNSRewardAdapter-Amoad-3.0.0.jar
-	    - GNSRewardAdapter-AppLovin-3.0.0.jar
-	    - GNSRewardAdapter-CAReward-3.0.0.jar
-	    - GNSRewardAdapter-Maio-3.0.0.jar
-	    - GNSRewardAdapter-Nend-3.0.0.jar
-	    - GNSRewardAdapter-Tapjoy-3.0.0.jar
-	    - GNSRewardAdapter-UnityAds-3.0.0.jar
-	    - GNSRewardAdapter-Vungle-3.0.0.jar
+	    - GNSRewardAdapter-AdColony-3.0.1.jar
+	    - GNSRewardAdapter-Amoad-3.0.1.jar
+	    - GNSRewardAdapter-AppLovin-3.0.1.jar
+	    - GNSRewardAdapter-CAReward-3.0.1.jar
+	    - GNSRewardAdapter-Maio-3.0.1.jar
+	    - GNSRewardAdapter-Nend-3.0.1.jar
+	    - GNSRewardAdapter-Tapjoy-3.0.1.jar
+	    - GNSRewardAdapter-UnityAds-3.0.1.jar
+	    - GNSRewardAdapter-Vungle-3.0.1.jar
   - `libs` フォルダに`RewardVideo-Adnws-Android-SDK`フォルダ配下の以下ファイルをコピーします。
   
 	    - AMoAd-playable-1.0.0.jar

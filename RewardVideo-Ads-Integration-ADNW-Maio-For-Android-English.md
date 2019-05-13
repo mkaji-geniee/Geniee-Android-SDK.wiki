@@ -34,7 +34,7 @@ Implementation procedure:
  ```
     dependencies {	
     	 // Geniee
-        implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Maio:3.0.0'
+        implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Maio:3.0.1'
     }
     
  ```
@@ -72,8 +72,8 @@ Implementation procedure:
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 		   
 		 // Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:5.1.1' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Maio:3.0.0'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:5.1.2' // GenieeSDK
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Maio:3.0.1'
     }
  ```
 
@@ -100,7 +100,7 @@ Please check with your sales representative for `RewardVideo-Adnws-Android-SDK` 
 2. Add GNSRewardAdapter to the project.
   - If the `libs` folder does not exist, create it as necessary.
   - Copy the following files under the `GNSRewardAdapter` folder to the `libs` folder. <br>
-	    - GNSRewardAdapter-Maio-3.0.0.jar
+	    - GNSRewardAdapter-Maio-3.0.1.jar
   - Copy the following files under the `RewardVideo-Adnws-Android-SDK` folder to the `libs` folder. <br>
 	    - maio-1.1.6.aar
   - Add it to `allprojects>repositories` in `Project/build.gradle`.
